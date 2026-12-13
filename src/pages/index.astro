@@ -23,7 +23,7 @@ const featured = Object.keys(highlights).map((id) => {
     <img src="/illustrations/brooklyn.svg" width="350" height="267" alt="Brooklyn rooftops and a water tower at sunset" />
   </section>
   <section class="featured">
-    <h2>Tools I use most</h2>
+    <h2>Tools I built</h2>
     {featured.map(({ id, data }) => (
       <a href={`/projects/${id}/`}>
         <img src={data.icon} alt="" width="200" height="162" />

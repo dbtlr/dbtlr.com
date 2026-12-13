@@ -65,7 +65,7 @@ assert.match(about, /aria-label="Search"/);
 assert.match(await read('projects/artifacts/index.html'), /url=\/projects\/muninn\//i);
 
 const home = await read('index.html');
-assert.match(home, /Tools I use most/);
+assert.match(home, /<h2\b[^>]*>Tools I built<\/h2>/);
 assert.match(home, /src="\/illustrations\/brooklyn.svg"/);
 assert.match(await read('illustrations/brooklyn.svg'), /<svg\b/);
 assert.match(await read('projects/index.html'), /My tool shelf/);
