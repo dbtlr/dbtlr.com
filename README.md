@@ -120,6 +120,7 @@ wrangler.jsonc          Cloudflare Worker (static assets from ./dist)
 src/
   pages/                routes — home, about, projects, writing, feed.xml, search.json, 404
   layouts/Base.astro    shared page shell
+  lib/                  current project selection and order, dates and reading time
   components/           SectionHead, PostRow, HugiTimings
   content/              Markdown content collections (projects/ populated; writing/ pending)
   content.config.ts     collection schemas (zod) — writing + projects
