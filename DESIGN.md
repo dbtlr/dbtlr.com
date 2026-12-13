@@ -28,7 +28,10 @@ grayscale.
 - Draw the large tile on a 160-unit square with a corner radius of 36.
   Match the apparent weight of the other marks. A tall lantern needs more
   space at the sides than a wide wing.
-- Draw the small tiles on a 16-unit square with a corner radius of 3.
+- Give both small tiles `viewBox="0 0 16 16"` and a corner radius of 3.
+  Set `width="32" height="32"` on `favicon-32.svg` and
+  `width="16" height="16"` on `favicon-16.svg` so each displays at its
+  intended size when embedded without dimensions.
   Check the 32px and 16px results separately. Aim for a full pixel at
   important gaps at 16px. Remove details that fill in, such as the hole in
   Modgud’s handle. Norn’s crossings and Muninn’s page have their own 16px cuts.
@@ -46,7 +49,8 @@ leave room for projecting handles, feathers and threads.
 
 ## The family
 
-The last two columns show the actual small files. View them at 100% zoom.
+The **32px** and **16px** columns show the small files at their intrinsic
+sizes. View them at 100% zoom.
 
 | Tool | Shelf | App | 32px | 16px | What carries across |
 | --- | --- | --- | --- | --- | --- |
