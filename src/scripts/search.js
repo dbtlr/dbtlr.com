@@ -76,7 +76,7 @@ function filter(q) {
 
 function render(q) {
   if (!results.length) {
-    list.innerHTML = '<div class="srch-empty">No matches. Try “retries”, “rust”, or “relaymesh”.</div>';
+    list.innerHTML = '<div class="srch-empty">No matches. Try “Loom”, “Rust”, or “fleet”.</div>';
     return;
   }
   var html = '';

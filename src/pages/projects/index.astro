@@ -1,38 +1,54 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { currentProjects } from '../../lib/projects';
 
-const projects = (await getCollection('projects', ({ data }) => data.status !== 'retired')).sort((a, b) => a.data.order - b.data.order);
+const projects = await currentProjects();
 ---
-<Base title="Projects | Drew Butler" description="Open-source tools that give people and agents predictable ways to work with software, with explicit rules, clear guardrails, and results you can inspect." current="projects">
-  <div class="col">
-    <section class="pt-12 pb-10">
-      <h1 class="m-0 mb-3.5 text-[34px] font-semibold tracking-[-0.015em] max-md:text-[28px]">Projects</h1>
-      <p class="m-0 mb-5 text-base leading-[1.6] text-text-2">
-        I build open-source tools that give people and agents predictable ways to work with software. They make rules explicit, provide clear guardrails, and produce results you can inspect and trust.
-      </p>
-      <p class="m-0 text-base leading-[1.6] text-text-2">
-        Good tools should be forgiving when you make a mistake, but structured enough to keep you on the right path. They should have an obvious lifecycle, sensible defaults, and clear boundaries, so the person or agent using them can focus on the problem instead of figuring out how to use the tool.
-      </p>
-    </section>
-
-    {projects.map((project) => (
-      <a class="group grid grid-cols-[180px_1fr] gap-7 items-start py-7 border-b border-line max-md:grid-cols-1 max-md:gap-3.5" href={`/projects/${project.id}/`}>
-        <div class="h-27.5 max-md:hidden overflow-hidden rounded-md border border-line-strong bg-bg-sunk px-3.5 py-3">
-          <pre class="m-0 font-mono text-[11px] leading-[1.6] text-text-2 whitespace-pre overflow-hidden">{project.data.demo}</pre>
+<Base title="Tool shelf | Drew Butler" theme="shelf" current="projects" description="An illustrated collection of software I build and use, with the story behind each project.">
+  <h1>My tool shelf</h1>
+  <p class="intro">Software I build and use. Pick a tool to read the story behind it.</p>
+  <div class="tools">
+    {projects.map(({ id, data }) => (
+      <a href={`/projects/${id}/`}>
+        <img src={data.icon} width="200" height="162" alt="" />
+        <div>
+          <h2>{data.name}</h2>
+          <p>{data.blurb}</p>
         </div>
-        <span>
-          <h3 class="flex items-center gap-2.5 m-0 mb-1.5 text-[19px] font-semibold tracking-[-0.01em] transition-colors duration-120 group-hover:text-accent-cool">
-            {project.data.icon && <img src={project.data.icon} width="28" height="28" alt="" class="shrink-0" />}
-            {project.data.name}
-          </h3>
-          <p class="m-0 mb-2.5 text-[14.5px] leading-[1.55] text-text-2 max-w-[52ch]">{project.data.description}</p>
-          <span class="flex gap-3.5 font-mono text-[11.5px]">
-            <span class="text-accent-warm">{project.data.lang}</span>
-            <span class="text-text-3">{project.data.status}</span>
-          </span>
-        </span>
       </a>
     ))}
   </div>
+  <Fragment slot="footer">
+    <a href="/">Back home</a>
+    <a href="https://github.com/dbtlr">GitHub</a>
+  </Fragment>
 </Base>
+
+<style>
+  h1, h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+  h1 { text-align: center; font-size: 8.4cqw; line-height: 1.08; letter-spacing: -.07em; margin-top: 2cqw; }
+  .intro { text-align: center; text-wrap: balance; margin: 1em auto 0; width: 78%; max-width: 35em; font-size: 1.08em; }
+  .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.6cqw 3cqw; margin: 2.5cqw var(--edge) 4.5cqw; }
+  .tools img { width: 94%; max-width: 210px; margin: auto; }
+  h2 {
+    font-size: clamp(22px, 3.2cqw, 35px);
+    line-height: 1.4;
+    letter-spacing: -.045em;
+    margin: .15em 0 .35em;
+    text-decoration: underline 1px #989689;
+    text-underline-offset: .23em;
+  }
+  a:is(:hover,:active,:focus-visible) h2 { text-decoration: underline 2px; }
+  .tools p { color: #47475a; }
+  @container (max-width: 700px) {
+    .tools { grid-template-columns: repeat(2, 1fr); }
+  }
+  @container (max-width: 600px) {
+    h1 { text-align: left; font-size: 12.5cqw; margin: 5cqw var(--edge) 0; }
+    .intro { text-align: left; text-wrap: pretty; font-size: 1em; width: auto; margin: 12px var(--edge) 20px; }
+    .tools { display: block; margin: 12px var(--edge) 16px 3cqw; }
+    .tools a { display: grid; grid-template-columns: 35% 1fr; gap: 4%; align-items: center; padding-block: 12px; }
+    .tools img { width: 100%; }
+    h2 { font-size: 24px; margin: 0 0 7px; }
+  }
+</style>

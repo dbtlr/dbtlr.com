@@ -1,9 +1,8 @@
-/* dbtlr.com — “Quiet Editorial” · Tailwind 4 entry
-   Tokens from artifacts/README.md. Component classes below cover markup
-   Tailwind utilities can't reach: Markdown article bodies, the Shiki
-   code-block chrome, and the JS-generated search palette. */
-
-@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource/dm-sans/latin-400.css";
+@import "@fontsource/dm-sans/latin-700.css";
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/space-grotesk/latin-600.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
 @import "tailwindcss";
@@ -24,10 +23,10 @@
   --color-cool-dim: color-mix(in oklab, oklch(0.70 0.15 240) 14%, transparent);
   --color-btn-dark: #10131a;
 
-  --font-sans: "Hanken Grotesk Variable", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Single design breakpoint: 720px */
+  /* Editorial column breakpoint */
   --breakpoint-*: initial;
   --breakpoint-md: 720px;
 }
@@ -36,6 +35,9 @@
   body {
     @apply bg-bg text-text font-sans antialiased min-h-screen flex flex-col;
   }
+  body:has(.site.home, .site.shelf) { background: #dde5ee; }
+  body:has(.site.story) { background: #251d32; }
+  :is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   p { text-wrap: pretty; }
   a { color: inherit; text-decoration: none; }
   figure { margin: 0; }
@@ -99,15 +101,15 @@
       shadow-[0_24px_64px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col;
   }
   .srch-inputrow { @apply flex items-center gap-3 px-4 py-3.5 border-b border-line; }
-  .srch-input { @apply flex-1 bg-transparent border-none outline-none font-sans text-base text-text placeholder:text-text-3; }
+  .srch-input { @apply min-w-0 flex-1 bg-transparent border-none outline-none font-sans text-base text-text placeholder:text-text-3; }
   .srch-esc { @apply font-mono text-[10px] text-text-3 border border-line-strong rounded px-1.5 py-0.5; }
-  .srch-list { @apply max-h-80 overflow-y-auto pt-1.5 px-2 pb-2; }
+  .srch-list { @apply relative max-h-80 overflow-y-auto pt-1.5 px-2 pb-2; }
   .srch-group { @apply text-[10.5px] font-semibold tracking-widest uppercase text-text-3 pt-3 px-2.5 pb-1.25; }
   .srch-row { @apply flex items-baseline justify-between gap-4 px-2.5 py-2 rounded-md; }
   .srch-row.on { background: var(--color-cool-dim); }
   .srch-title { @apply text-[14.5px] font-medium text-text min-w-0; }
   .srch-title mark { @apply bg-transparent text-accent-warm; }
-  .srch-sub { @apply font-mono text-[10.5px] text-text-3 shrink-0; }
+  .srch-sub { @apply font-mono text-[11px] text-text-2 text-right; }
   .srch-empty { @apply pt-6 px-3 pb-5 text-sm text-text-3 text-center; }
   .srch-foot { @apply flex gap-4.5 px-4 py-2.25 border-t border-line font-mono text-[10px] text-text-3; }
 }

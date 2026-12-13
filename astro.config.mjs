@@ -85,6 +85,7 @@ function codeChrome() {
 
 export default defineConfig({
   site: 'https://dbtlr.com',
+  redirects: { '/projects/artifacts/': '/projects/muninn/' },
   vite: {
     plugins: [tailwindcss()],
   },

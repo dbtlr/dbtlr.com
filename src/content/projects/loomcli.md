@@ -1,46 +1,30 @@
 ---
 name: Loom
-icon: /projects/loomcli.ico
-blurb: A batteries-included, strongly typed CLI framework. Beautiful for humans and agent-native by default.
-description: A batteries-included, strongly typed framework for building CLI applications that are beautiful for humans and agent-native by default.
-short: human and agent-native CLIs
-lang: TypeScript
-status: early
-order: 3
-tagline: A batteries-included, strongly typed framework for building CLI applications that are beautiful for humans and agent-native by default.
+icon: /illustrations/loomcli.svg
+blurb: "Build consistent, agent-first CLIs with shared defaults and MCP support."
+description: |
+  Every new command-line app needed help screens, tables, errors and a way for agents to use it. I wanted the tools to look and behave consistently. I was writing that code over and over.
+
+  Loom is my framework for building agent-first CLIs. It gives people a consistent visual language in the terminal. I set the defaults for pipes once, so agents can chain commands without extra calls to figure out the output format.
+short: Agent-first CLIs
+lang: TypeScript and Rust
+status: active
+order: 2
+tagline: "I kept building the same toolkit"
 links:
   github: https://github.com/dbtlr/loomcli
-  docs: https://github.com/dbtlr/loomcli/blob/main/docs/core.md
-  releases: https://github.com/dbtlr/loomcli/releases
 facts:
-  - label: Type
-    value: CLI application framework
-  - label: Validation
-    value: Standard Schema
-  - label: Maturity
-    value: Early development
-demo: |
-  # From the Loom repository
-  pnpm install --frozen-lockfile
-  pnpm build
-  node examples/textstat/dist/src/main.js --metric words README.md
+  - label: At my terminal
+    value: "mimir overview"
+    mono: true
+  - label: In a pipe
+    value: "mimir overview | jq -r '.next.tasks[].id'"
+    mono: true
+  - label: Through MCP
+    value: "The overview tool uses the same command."
+demo: "How Mimir uses Loom"
 ---
 
-## Why it exists
+## MCP from the same definition
 
-A CLI is an interface for people and, increasingly, for agents. Both deserve a deliberate design: an application that feels good to use in a terminal and gives an agent a clear, dependable way to work.
-
-Loom’s north star is to make that the default. A batteries-included framework should bring the pieces of a complete CLI application together, with strong types connecting its declarations, inputs, and actions. Human experience and agent interaction belong in the framework’s foundations, so application authors can focus on what their tools do.
-
-## What it does today
-
-Loom is in early development. Its TypeScript core establishes the typed command model that the broader vision builds on:
-
-
-- Routes named commands under application-wide options.
-- Derives argument and option types from declarations.
-- Accepts Standard Schema validators without a dedicated adapter.
-- Keeps passthrough arguments separate from parsed inputs.
-- Provides shared output and failure behavior.
-
-The textstat and jsonkit examples demonstrate the current scope.
+Mimir’s overview prints a readable summary in my terminal and defaults to JSON in a pipe. An agent can ask for just the task IDs in one call. When I opt that command into Loom’s MCP plugin, the plugin generates the tool and its inputs from the same definition.

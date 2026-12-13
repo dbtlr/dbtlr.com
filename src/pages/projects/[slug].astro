@@ -1,74 +1,109 @@
 ---
 import { getCollection, render } from 'astro:content';
+import HugiTimings from '../../components/HugiTimings.astro';
 import Base from '../../layouts/Base.astro';
+import { currentProjects } from '../../lib/projects';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+  const current = await currentProjects();
+  const retired = await getCollection('projects', ({ data }) => data.status === 'retired');
+  return [...current, ...retired].map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      next: project.data.status === 'retired' ? null : current[(i + 1) % current.length],
+    },
+  }));
 }
 
-const { project } = Astro.props;
+const { project, next } = Astro.props;
 const { Content } = await render(project);
-const meta = [project.data.status === 'retired' ? 'Retired' : project.data.status, project.data.lang, project.data.license].filter(Boolean).join(' · ');
-const buttons = [
-  { href: project.data.links?.github, label: 'View on GitHub', primary: true },
-  { href: project.data.links?.docs, label: 'Documentation', primary: false },
-  { href: project.data.links?.changelog, label: 'Changelog', primary: false },
-  { href: project.data.links?.releases, label: 'Releases', primary: false },
-].filter((b) => b.href);
+const { name, icon, blurb, tagline, description, demo, facts, links } = project.data;
 ---
-<Base title={`${project.data.name} | Drew Butler`} description={project.data.blurb} current="projects">
-  <div class="col">
-    <section class="pt-12">
-      <div class="flex gap-3 items-center text-[13px]">
-        <a class="text-accent-cool" href="/projects/">← Projects</a>
-      </div>
-      <div class="flex items-baseline gap-3.5 flex-wrap mt-4.5">
-        <h1 class="flex items-center gap-3 m-0 text-[38px] font-[650] tracking-[-0.02em] max-md:text-3xl">
-          {project.data.icon && <img src={project.data.icon} width="40" height="40" alt="" class="shrink-0" />}
-          {project.data.name}
-        </h1>
-        <span class="font-mono text-xs text-accent-warm">{meta}</span>
-      </div>
-      <p class="m-0 mt-3 text-[17px] leading-[1.6] text-text-2">{project.data.tagline}</p>
-      {buttons.length > 0 && (
-        <div class="flex gap-3 mt-5.5 flex-wrap">
-          {buttons.map((b) =>
-            b.primary ? (
-              <a class="text-[13.5px] font-semibold px-4 py-2 rounded-[7px] bg-accent-cool text-btn-dark transition-all duration-120 hover:brightness-110" href={b.href}>{b.label}</a>
-            ) : (
-              <a class="text-[13.5px] font-semibold px-4 py-2 rounded-[7px] border border-line-strong text-text-2 transition-all duration-120 hover:text-text hover:border-text-3" href={b.href}>{b.label}</a>
-            )
-          )}
+<Base title={`${name} | Drew Butler`} description={blurb} current="projects" theme="story">
+  {next ? (
+    <article>
+      <section class="feature">
+        <div>
+          <div class="project-name"><img src={icon} width="200" height="162" alt="" />{name}</div>
+          <h1>{tagline}</h1>
+          {description.trim().split(/\n\n+/).map((paragraph) => <p>{paragraph}</p>)}
         </div>
-      )}
-    </section>
-
-    {project.data.status !== 'retired' && (
-      <>
-        <figure class="code mt-10">
-          <div class="code-bar">
-            <span class="code-file">terminal</span>
-            <span class="code-lang">shell</span>
-          </div>
-          <pre>{project.data.demo}</pre>
+        <figure>
+          <figcaption>{demo}</figcaption>
+          {project.id === 'hugi' ? <HugiTimings /> : (
+            <dl>
+              {facts.map(({ label, value, mono }) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{mono ? <code>{value}</code> : value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </figure>
-
-        <dl class="grid grid-cols-3 gap-px bg-line border-y border-line my-10 max-md:grid-cols-1">
-          {project.data.facts.map((fact) => (
-            <div class="bg-bg py-4.5 px-2 max-md:py-3.5 max-md:px-0">
-              <dt class="text-[11.5px] tracking-[0.08em] uppercase text-text-3 m-0 mb-1.5">{fact.label}</dt>
-              <dd class:list={['m-0', fact.mono ? 'font-mono text-[13px] text-text' : 'text-[15px] text-text font-medium']}>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </>
-    )}
-
-    <article class:list={{ 'mt-10': project.data.status === 'retired' }}>
-      <div class="body">
+      </section>
+      <section class="closing">
         <Content />
-      </div>
+        {links?.github && <a href={links.github}>{name} on GitHub</a>}
+      </section>
     </article>
-  </div>
+  ) : (
+    <article class="archive">
+      <div class="project-name">Retired</div>
+      <h1>{name}</h1>
+      <Content />
+      {links?.github && <a href={links.github}>{name} on GitHub</a>}
+    </article>
+  )}
+  <Fragment slot="footer">
+    <a href="/projects/">Tool shelf</a>
+    {next && <a href={`/projects/${next.id}/`}>Next story — {next.data.name}</a>}
+  </Fragment>
 </Base>
+
+<style>
+  article { margin: 1.7cqw var(--edge) 0; }
+  .feature { display: grid; grid-template-columns: 45% 49%; justify-content: space-between; align-items: center; margin-bottom: 4cqw; }
+  .project-name {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    color: #ffae88;
+    font-size: 1.15em;
+    font-weight: 700;
+    letter-spacing: -.025em;
+  }
+  .project-name img { width: 3.6em; margin-left: -.34em; }
+  h1 { font: 700 7.6cqw/.96 'Barlow Condensed', sans-serif; letter-spacing: -.026em; margin: 1.3cqw 0 2.5cqw; text-wrap: balance; }
+  article :global(p) { color: #ede5f6; max-width: 63ch; }
+  article :global(p + p) { margin-top: 1em; }
+  figure { color: #e7dcf8; min-width: 0; }
+  figcaption { font-size: 1.16em; letter-spacing: -.03em; font-weight: 700; }
+  dl { margin-top: .87em; }
+  dl div { padding-block: .8em; border-top: 1px solid #635773; }
+  dt { color: #a7ead6; font-size: .93em; }
+  dd { margin-top: .2em; font-size: 1.12em; font-weight: 700; color: #fff6e9; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  code { font: 500 .95em/1.45 var(--font-mono); font-variant-ligatures: none; }
+  .closing { padding-block: max(24px, 3.5cqw); border-top: 1px solid #584a65; }
+  .closing :global(h2) { font: 500 clamp(24px, 3.7cqw, 38px)/1.15 Fraunces, Georgia, serif; letter-spacing: -.04em; margin-bottom: .5em; }
+  .archive { padding-block: 4cqw; }
+  .closing a, .archive a {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 1em;
+    min-height: 44px;
+    background: #ffab88;
+    color: #251d32;
+    border-radius: 2em;
+    padding: .6em 1.2em;
+    font-weight: 700;
+  }
+  article a:hover { text-decoration: underline; }
+  article a:focus-visible { outline-color: #ffab88; }
+  @container (max-width: 700px) {
+    .feature { display: block; margin-block: 10px 28px; }
+    figure { margin: 28px auto 0; max-width: 460px; }
+    h1 { font-size: clamp(42px, 13.5cqw, 64px); margin: 10px 0 18px; }
+  }
+</style>

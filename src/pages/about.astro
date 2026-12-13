@@ -30,7 +30,7 @@ const elsewhere = [
       <SectionHead label="Now" />
       <div class="flex flex-col">
         {now.map((row) => (
-          <div class="flex gap-4 py-3.5 border-b border-line text-[15px]">
+          <div class="flex gap-4 max-md:flex-col max-md:gap-1 py-3.5 border-b border-line text-[15px]">
             <b class="font-semibold min-w-30">{row.label}</b><span class="text-text-2">{row.value}</span>
           </div>
         ))}
@@ -42,7 +42,7 @@ const elsewhere = [
       <div class="flex flex-col">
         {elsewhere.map((row) => (
           <a
-            class="group flex gap-4 py-3.5 border-b border-line text-[15px]"
+            class="group flex gap-4 max-md:flex-col max-md:gap-1 py-3.5 border-b border-line text-[15px]"
             href={row.href}
             target={row.external ? '_blank' : undefined}
             rel={row.external ? 'noopener noreferrer' : undefined}

@@ -4,8 +4,7 @@ description: "Development, content authoring, and deployment workflow for dbtlr.
 
 # dbtlr.com
 
-Personal site for [dbtlr.com](https://dbtlr.com) — a calm, typography-led dark-mode
-portfolio and blog. Built as a fully static site with **Astro 6** and **Tailwind 4**,
+Personal site for [dbtlr.com](https://dbtlr.com) — an illustrated portfolio, tool shelf and blog. Built as a fully static site with **Astro 6** and **Tailwind 4**,
 deployed to **Cloudflare Workers** static assets.
 
 No client framework ships: the only browser JS is a ⌘K search palette and code-copy
@@ -26,6 +25,23 @@ pnpm build      # static build to ./dist
 pnpm preview    # serve the built ./dist locally
 pnpm check      # astro check (type checking)
 ```
+
+## Project stories
+
+Each Markdown file under `src/content/projects/` supplies a project page. The
+filename is its URL slug. The tool shelf, search results and next-story links
+use the same `order` values. Set `status` to `retired` to keep a page accessible
+by URL without listing it. Keep links to private repositories out of the content.
+
+Use `blurb` for the shelf, `short` for search and `tagline` for the story heading.
+Separate paragraphs in `description` with blank lines. The example uses `demo`
+as a caption and `facts` for its rows. Set `mono` on command examples. Hugi has
+a timing chart and a text table drawn from the same measurements. The Markdown
+body closes the story. Illustrations live under `public/illustrations/`.
+
+The homepage pairs selected slugs with personal introductions in
+`src/pages/index.astro`. When the selection or roster changes, update the
+expected links in `scripts/check-projects.mjs`.
 
 ## Writing sync
 
@@ -94,7 +110,7 @@ pnpm check && pnpm build && pnpm check:projects
 ```
 
 The project check inspects built pages and search. It verifies the current roster,
-the retained Saga retirement page, and the removal of fixed version badges.
+the story loop, illustration paths, Hugi timings, and legacy Saga and Artifacts URLs.
 
 ## Project structure
 
@@ -104,7 +120,7 @@ wrangler.jsonc          Cloudflare Worker (static assets from ./dist)
 src/
   pages/                routes — home, about, projects, writing, feed.xml, search.json, 404
   layouts/Base.astro    shared page shell
-  components/           SectionHead, PostRow
+  components/           SectionHead, PostRow, HugiTimings
   content/              Markdown content collections (projects/ populated; writing/ pending)
   content.config.ts     collection schemas (zod) — writing + projects
   scripts/              vanilla JS — search.js (⌘K palette), copy.js (code copy)
