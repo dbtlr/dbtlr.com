@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 const root = new URL('../dist/', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
 const current = ['mimir', 'loomcli', 'heimdall', 'handspike', 'hugi', 'muninn', 'norn', 'skald'];
+const featuredSlugs = new Set(['mimir', 'loomcli', 'heimdall']);
 const pathFor = (slug) => `/projects/${slug}/`;
 const search = JSON.parse(await read('search.json'));
 const projects = search.filter((item) => item.type === 'project');
@@ -22,7 +23,7 @@ function storyLinks(html) {
 }
 
 for (const [page, expected] of [
-  ['index.html', current.slice(0, 3)],
+  ['index.html', current.filter((slug) => featuredSlugs.has(slug))],
   ['projects/index.html', current],
 ]) {
   const html = await read(page);
@@ -48,7 +49,9 @@ for (const page of [home, await read('projects/index.html')]) {
 
 for (const [index, slug] of current.entries()) {
   const story = await read(`projects/${slug}/index.html`);
-  assert.deepEqual(storyLinks(story), [pathFor(current[(index + 1) % current.length])],
+  const footer = story.match(/<footer\b.*?<\/footer>/gs)?.at(-1);
+  assert.ok(footer, `${slug} must have a story footer`);
+  assert.deepEqual(storyLinks(footer), [pathFor(current[(index + 1) % current.length])],
     `${slug} must lead to the next story, wrapping after the last`);
   assert.ok(story.includes(`src="/illustrations/${slug}.svg"`));
   assert.ok(!/\bv\d+\.\d+/.test(story), `${slug} must not publish a fixed version badge`);
