@@ -27,7 +27,7 @@ const { name, icon, blurb, tagline, description, demo, facts, links } = project.
     <article>
       <section class:list={["feature", { wide: preview?.wide }]}>
         <div class="intro">
-          <div class="project-name"><img src={icon} width="200" height="162" alt="" />{name}</div>
+          <div class="project-name"><img src={icon} width="160" height="160" alt="" />{name}</div>
           <h1>{tagline}</h1>
           <div class="prose">{description.trim().split(/\n\n+/).map((paragraph) => <p>{paragraph}</p>)}</div>
         </div>
