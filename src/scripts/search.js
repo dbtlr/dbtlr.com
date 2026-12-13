@@ -56,7 +56,7 @@ function result(item, sub, query, index) {
     icon.src = item.icon;
     icon.alt = '';
     icon.width = 47;
-    icon.height = 38;
+    icon.height = 47;
     row.append(icon);
   }
   const copy = document.createElement('span');

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 const root = new URL('../dist/', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
-const current = ['heimdall', 'handspike', 'odin', 'mimir', 'loomcli', 'hugi', 'muninn', 'norn', 'skald'];
+const current = ['heimdall', 'handspike', 'odin', 'mimir', 'loomcli', 'hugi', 'muninn', 'norn', 'skald', 'modgud'];
 const featuredSlugs = ['mimir', 'loomcli', 'heimdall'];
 const pathFor = (slug) => `/projects/${slug}/`;
 const search = JSON.parse(await read('search.json'));
@@ -11,7 +11,7 @@ const projects = search.filter((item) => item.type === 'project');
 assert.deepEqual(projects.map((item) => item.href), current.map(pathFor),
   'Search must list only the current stories in shelf order');
 assert.deepEqual(projects.map((item) => item.title),
-  ['Heimdall', 'Handspike', 'Odin', 'Mimir', 'Loom', 'Hugi', 'Muninn', 'Norn', 'Skald']);
+  ['Heimdall', 'Handspike', 'Odin', 'Mimir', 'Loom', 'Hugi', 'Muninn', 'Norn', 'Skald', 'Modgud']);
 assert.deepEqual(projects.map((item) => item.icon), current.map((slug) => `/illustrations/${slug}.svg`),
   'Search should show the same illustrations as the tool shelf');
 for (const project of projects) {
@@ -41,6 +41,31 @@ function storyLinks(html) {
   return [...html.matchAll(/<a\b[^>]*\bhref="(\/projects\/[^/"]+\/)"/g)].map((match) => match[1]);
 }
 
+function squareSize(tag) {
+  const width = Number(tag.match(/\swidth="(\d+)"/)?.[1]);
+  const height = Number(tag.match(/\sheight="(\d+)"/)?.[1]);
+  return width > 0 && width === height ? width : undefined;
+}
+
+function checkIllustration(html, slug) {
+  const image = html.match(/<img\b[^>]*>/g)?.find(tag => tag.includes(`src="/illustrations/${slug}.svg"`));
+  assert.ok(image, `Missing illustration for ${slug}`);
+  assert.match(image, /\balt=""/);
+  assert.ok(squareSize(image), `${slug} must reserve a square before the image loads`);
+}
+
+async function checkIconMasters(slug) {
+  const directory = new URL(`../icons/${slug}/`, import.meta.url);
+  const svg = async name => (await readFile(new URL(name, directory), 'utf8')).match(/<svg\b[^>]*>/)?.[0];
+  assert.match(await svg('app.svg'), /viewBox="0 0 160 160"/, `${slug} app tile`);
+  for (const size of [16, 32]) {
+    const tile = await svg(`favicon-${size}.svg`);
+    assert.match(tile, /viewBox="0 0 16 16"/, `${slug} favicon grid`);
+    assert.equal(squareSize(tile), size,
+      `${slug} favicon must display at ${size}px without resizing`);
+  }
+}
+
 for (const [page, expected] of [
   ['index.html', featuredSlugs],
   ['projects/index.html', current],
@@ -48,9 +73,7 @@ for (const [page, expected] of [
   const html = await read(page);
   assert.deepEqual(storyLinks(html), expected.map(pathFor), page);
   for (const slug of expected) {
-    const icon = `illustrations/${slug}.svg`;
-    assert.ok(html.includes(`src="/${icon}"`), `${page} needs the ${slug} illustration`);
-    assert.match(await read(icon), /<svg\b/);
+    checkIllustration(html, slug);
   }
 }
 const about = await read('about/index.html');
@@ -80,7 +103,9 @@ for (const [index, slug] of current.entries()) {
   assert.ok(footer, `${slug} must have a story footer`);
   assert.deepEqual(storyLinks(footer), [pathFor(current[(index + 1) % current.length])],
     `${slug} must lead to the next story, wrapping after the last`);
-  assert.ok(story.includes(`src="/illustrations/${slug}.svg"`));
+  checkIllustration(story, slug);
+  assert.match(await read(`illustrations/${slug}.svg`), /<svg\b[^>]*viewBox="0 0 160 160"/);
+  await checkIconMasters(slug);
   assert.ok(!/\bv\d+\.\d+/.test(story), `${slug} must not publish a fixed version badge`);
   if (slug === 'handspike') {
     assert.doesNotMatch(story, /github\.com\/dbtlr\/handspike/i);

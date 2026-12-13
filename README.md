@@ -49,6 +49,10 @@ Use `blurb` for the shelf, `short` for search and `tagline` for the story headin
 Separate paragraphs in `description` with blank lines. The Markdown body closes
 the story. Illustrations live under `public/illustrations/`.
 
+The [icon guide](DESIGN.md) pairs each shelf illustration with the app mark
+and favicons in `icons/<slug>/`. Keep app masters outside `public/`. The site
+uses the Brooklyn water tower as its favicon on every page.
+
 The examples in `src/lib/previews.ts` use local screenshots, recorded terminal
 output, short exchanges and Hugi’s timing chart. The chart and its text table
 share one set of measurements. All steps are readable without JavaScript.
@@ -134,8 +138,9 @@ Run before pushing:
 pnpm check && pnpm build && pnpm check:projects
 ```
 
-The project check inspects built pages and search. It verifies the current roster,
-illustrated search entries, Writing links and empty state, 404 recovery links,
+The project check inspects the icon masters, built pages and search. It verifies
+the current roster, square illustrations, favicon sizes, illustrated search
+entries, Writing links and empty state, 404 recovery links,
 selected examples, local media, About links, Hugi timings, story navigation and
 the legacy Saga and Artifacts URLs.
 

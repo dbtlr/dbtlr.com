@@ -10,7 +10,7 @@ const projects = await currentProjects();
   <div class="tools">
     {projects.map(({ id, data }) => (
       <a href={`/projects/${id}/`}>
-        <img src={data.icon} width="200" height="162" alt="" />
+        <img src={data.icon} width="160" height="160" alt="" />
         <div>
           <h2>{data.name}</h2>
           <p>{data.blurb}</p>

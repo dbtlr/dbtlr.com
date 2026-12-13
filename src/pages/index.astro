@@ -26,7 +26,7 @@ const featured = Object.keys(highlights).map((id) => {
     <h2>Tools I built</h2>
     {featured.map(({ id, data }) => (
       <a href={`/projects/${id}/`}>
-        <img src={data.icon} alt="" width="200" height="162" />
+        <img src={data.icon} alt="" width="160" height="160" />
         <strong>{data.name}</strong>
         <p>{highlights[id]}</p>
         <span aria-hidden="true">›</span>
