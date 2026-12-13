@@ -28,10 +28,10 @@ const projects = await currentProjects();
   h1, h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
   h1 { text-align: center; font-size: 8.4cqw; line-height: 1.08; letter-spacing: -.07em; margin-top: 2cqw; }
   .intro { text-align: center; text-wrap: balance; margin: 1em auto 0; width: 78%; max-width: 35em; font-size: 1.08em; }
-  .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.6cqw 3cqw; margin: 2.5cqw var(--edge) 4.5cqw; }
-  .tools img { width: 94%; max-width: 210px; margin: auto; }
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw 3.6cqw; margin: 2.5cqw var(--edge) 4.5cqw; }
+  .tools img { width: 88%; max-width: 200px; margin: auto; }
   h2 {
-    font-size: clamp(22px, 3.2cqw, 35px);
+    font-size: clamp(23px, 3.5cqw, 37px);
     line-height: 1.4;
     letter-spacing: -.045em;
     margin: .15em 0 .35em;
@@ -39,16 +39,13 @@ const projects = await currentProjects();
     text-underline-offset: .23em;
   }
   a:is(:hover,:active,:focus-visible) h2 { text-decoration: underline 2px; }
-  .tools p { color: #47475a; }
-  @container (max-width: 700px) {
-    .tools { grid-template-columns: repeat(2, 1fr); }
-  }
+  .tools p { color: #47475a; line-height: 1.48; }
   @container (max-width: 600px) {
     h1 { text-align: left; font-size: 12.5cqw; margin: 5cqw var(--edge) 0; }
     .intro { text-align: left; text-wrap: pretty; font-size: 1em; width: auto; margin: 12px var(--edge) 20px; }
-    .tools { display: block; margin: 12px var(--edge) 16px 3cqw; }
-    .tools a { display: grid; grid-template-columns: 35% 1fr; gap: 4%; align-items: center; padding-block: 12px; }
+    .tools { display: block; margin: 12px 5cqw 16px 3cqw; }
+    .tools a { display: grid; grid-template-columns: 30% 1fr; gap: 4%; align-items: center; padding-block: 12px; }
     .tools img { width: 100%; }
-    h2 { font-size: 24px; margin: 0 0 7px; }
+    h2 { margin: 0 0 7px; }
   }
 </style>

@@ -1,28 +1,28 @@
 ---
 name: Handspike
 icon: /illustrations/handspike.svg
-blurb: "Plan a configuration change once and track it across machines."
+blurb: "My agents use Handspike to build and update the fleet. Every change starts with a plan and leaves an audit trail."
 description: |
-  I want to change a setting across several machines. My laptop is closed. Do I have to remember to run the whole thing again when I open it?
+  I can ask an agent to set up a new machine or update a setting across the fleet. Either way, I want to know exactly what it’s going to change.
 
-  I’m building Handspike to keep track of that for me. It plans configuration changes, applies them to the machines it can reach and remembers which ones still need the change.
-short: Configuration
+  My agents use Handspike to build and manage my fleet. Handspike turns each request into a deterministic plan. The same request against the same machine state produces the same steps. It records the outcome of each one, so I can audit what happened later.
+short: Fleet configuration
 lang: TypeScript
 status: early
-order: 4
-tagline: "What if my laptop is asleep?"
+order: 2
+tagline: "One request, a plan for each machine"
 facts:
-  - label: Plan
-    value: "Update a shared shell setting"
+  - label: Request
+    value: "Update the shared shell settings"
   - label: Desktop
-    value: "Change applied"
+    value: "Applied and verified"
+  - label: Build machine
+    value: "Already up to date"
   - label: Laptop
-    value: "Offline when the change went out"
-  - label: Next check-in
-    value: "Laptop catches up"
-demo: "An example configuration change"
+    value: "Applied at the next check-in"
+demo: "Example change record"
 ---
 
-## Catching up is part of the job
+## Keeping the fleet in sync
 
-When a machine checks back in, it can catch up on what it missed. Handspike is still in development. I’m testing that a change reaches the right machines and that I can tell when a local edit has put one out of sync.
+An offline laptop can catch up when it checks back in. If someone edits a managed file by hand, Handspike can flag the difference. That gives my agents a way to keep machines up to date without guessing what the last agent did.

@@ -9,7 +9,7 @@ description: |
 short: Git workflow
 lang: Rust
 status: active
-order: 8
+order: 9
 tagline: "Start with the diff"
 links:
   github: https://github.com/dbtlr/skald

@@ -9,7 +9,7 @@ description: |
 short: Markdown vaults
 lang: Rust
 status: early
-order: 7
+order: 8
 tagline: "How many drafts do I have?"
 links:
   github: https://github.com/dbtlr/norn-next

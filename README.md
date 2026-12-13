@@ -39,9 +39,10 @@ as a caption and `facts` for its rows. Set `mono` on command examples. Hugi has
 a timing chart and a text table drawn from the same measurements. The Markdown
 body closes the story. Illustrations live under `public/illustrations/`.
 
-The homepage pairs selected slugs with personal introductions in
-`src/pages/index.astro`. When the selection or roster changes, update the
-expected links in `scripts/check-projects.mjs`.
+The homepage follows the order of the `highlights` entries in
+`src/pages/index.astro`, independently of the shelf. Each highlighted slug
+needs a current story. When either list changes, update its expected links
+in `scripts/check-projects.mjs`.
 
 ## Writing sync
 

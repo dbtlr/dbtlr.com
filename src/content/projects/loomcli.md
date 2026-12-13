@@ -9,7 +9,7 @@ description: |
 short: Agent-first CLIs
 lang: TypeScript and Rust
 status: active
-order: 2
+order: 5
 tagline: "I kept building the same toolkit"
 links:
   github: https://github.com/dbtlr/loomcli

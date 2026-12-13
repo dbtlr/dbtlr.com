@@ -9,7 +9,7 @@ description: |
 short: macOS CI
 lang: TypeScript
 status: active
-order: 5
+order: 6
 tagline: "The Mac that never showed up"
 links:
   github: https://github.com/dbtlr/hugi

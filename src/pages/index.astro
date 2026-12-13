@@ -5,9 +5,14 @@ import { currentProjects } from '../lib/projects';
 const highlights: Record<string, string> = {
   mimir: 'I plan with agents in Mimir. They record what we chose and why, so the next agent can look up just what it needs.',
   loomcli: 'Loom is my framework for agent-first CLIs. The tools look familiar to people, and agents can do more in fewer calls.',
-  heimdall: 'I use Heimdall to monitor my fleet, check for updates, get outage alerts and track agent spend by project.',
+  heimdall: 'Heimdall shows me how my fleet is doing, from a disk that’s filling up to what my agents are spending on each project.',
 };
-const featured = (await currentProjects()).filter(({ id }) => Object.hasOwn(highlights, id));
+const projects = await currentProjects();
+const featured = Object.keys(highlights).map((id) => {
+  const project = projects.find((entry) => entry.id === id);
+  if (!project) throw new Error(`Missing current project "${id}". Update the homepage highlights.`);
+  return project;
+});
 ---
 <Base title="Drew Butler" theme="home" description="Drew Butler, a software engineer in Brooklyn building tools for working with agents, from the first project plan to the machines that run the code.">
   <section class="intro">

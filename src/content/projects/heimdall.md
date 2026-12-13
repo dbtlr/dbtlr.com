@@ -1,30 +1,30 @@
 ---
 name: Heimdall
 icon: /illustrations/heimdall.svg
-blurb: "Monitor fleet health, available updates, alerts and agent spend by project."
+blurb: "Heimdall shows me how my fleet is running and alerts me when something needs attention."
 description: |
-  A service going down needs my attention now. An available update can wait. I built Heimdall so I can tell the difference across my whole fleet without checking each machine.
+  A build is slow. Is the machine running out of disk space? Did a service restart? Is the same thing happening on the other machines?
 
-  Heimdall is the operations platform for my personal fleet. One dashboard shows system health, services, jobs and updates. I get real-time alerts when a service stays down or a disk runs low on space.
-short: Fleet operations
+  Heimdall is where I look. I can see how my machines are doing, which services and jobs are running, and what needs an update. If a service goes down or a disk starts filling up, I get an alert.
+short: Fleet monitoring
 lang: TypeScript
 status: active
-order: 3
-tagline: "What’s down? What can wait?"
+order: 1
+tagline: "How’s the fleet doing?"
 links:
   github: https://github.com/dbtlr/heimdall
 facts:
-  - label: Alert
-    value: "Build service down"
-  - label: Disk space
-    value: "Only 4 GB free on the build machine"
+  - label: Health
+    value: "One build machine low on disk"
+  - label: Services
+    value: "Test runner restarted"
   - label: Updates
-    value: "Two services have newer versions"
-  - label: Agent spend today at list prices
+    value: "Two machines one version behind"
+  - label: Estimated agent spend today
     value: "Loom $12.40 and Mimir $8.15"
 demo: "Example fleet snapshot"
 ---
 
-## What did the agent work cost?
+## The work running on those machines
 
-The agent dashboard breaks down spend by project. If one project looks unusually expensive, I can follow the cost back to the sessions that drove it. Heimdall uses model list prices to estimate those costs.
+My agents are part of the picture, too. I can see what each project costs at model list prices, then open the sessions behind a spike in spending.

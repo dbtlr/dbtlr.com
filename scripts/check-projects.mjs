@@ -3,15 +3,15 @@ import { readFile } from 'node:fs/promises';
 
 const root = new URL('../dist/', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
-const current = ['mimir', 'loomcli', 'heimdall', 'handspike', 'hugi', 'muninn', 'norn', 'skald'];
-const featuredSlugs = new Set(['mimir', 'loomcli', 'heimdall']);
+const current = ['heimdall', 'handspike', 'odin', 'mimir', 'loomcli', 'hugi', 'muninn', 'norn', 'skald'];
+const featuredSlugs = ['mimir', 'loomcli', 'heimdall'];
 const pathFor = (slug) => `/projects/${slug}/`;
 const search = JSON.parse(await read('search.json'));
 const projects = search.filter((item) => item.type === 'project');
 assert.deepEqual(projects.map((item) => item.href), current.map(pathFor),
-  'Search must list only the eight current stories in shelf order');
+  'Search must list only the current stories in shelf order');
 assert.deepEqual(projects.map((item) => item.title),
-  ['Mimir', 'Loom', 'Heimdall', 'Handspike', 'Hugi', 'Muninn', 'Norn', 'Skald']);
+  ['Heimdall', 'Handspike', 'Odin', 'Mimir', 'Loom', 'Hugi', 'Muninn', 'Norn', 'Skald']);
 
 const saga = await read('projects/saga/index.html');
 assert.match(saga, /Retired/);
@@ -23,7 +23,7 @@ function storyLinks(html) {
 }
 
 for (const [page, expected] of [
-  ['index.html', current.filter((slug) => featuredSlugs.has(slug))],
+  ['index.html', featuredSlugs],
   ['projects/index.html', current],
 ]) {
   const html = await read(page);

@@ -9,7 +9,7 @@ description: |
 short: Project memory
 lang: TypeScript
 status: active
-order: 1
+order: 4
 tagline: "Why did we decide that?"
 links:
   github: https://github.com/dbtlr/mimir
