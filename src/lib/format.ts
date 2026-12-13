@@ -1,7 +1,7 @@
 const LONG = new Intl.DateTimeFormat('en-US', { month: 'short', day: '2-digit', year: 'numeric', timeZone: 'UTC' });
 const SHORT = new Intl.DateTimeFormat('en-US', { month: 'short', day: '2-digit', timeZone: 'UTC' });
 
-/** "May 28, 2026" — home rows, article kicker, search subs */
+/** "May 28, 2026" for article metadata. */
 export const fmtLong = (date: Date) => LONG.format(date);
 
 /** "May 28" — writing index rows (year comes from the group marker) */

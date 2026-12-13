@@ -1,23 +1,39 @@
 ---
+import { fmtShort } from '../lib/format';
+
 interface Props {
   href: string;
-  date: string;
+  date: Date;
   title: string;
   blurb: string;
-  tag?: string;
 }
 
-const { href, date, title, blurb, tag } = Astro.props;
+const { href, date, title, blurb } = Astro.props;
 ---
-<a
-  class="group grid grid-cols-[96px_1fr] gap-6 items-baseline py-5.5 border-b border-line max-md:grid-cols-1 max-md:gap-1.5 max-md:py-4.5"
-  href={href}
->
-  <time class="text-[13px] text-text-3 tabular-nums">{date}</time>
-  <span>
-    <h3 class="m-0 mb-1.5 text-lg font-semibold tracking-[-0.01em] leading-[1.35] transition-colors duration-120 group-hover:text-accent-cool max-md:text-[16.5px]">
-      {title}{tag && <span class="ml-2.5 font-mono text-[11px] text-accent-warm font-normal tracking-normal">#{tag}</span>}
-    </h3>
-    <p class="m-0 text-[14.5px] leading-[1.55] text-text-2 max-md:text-sm">{blurb}</p>
-  </span>
+<a class="post" href={href}>
+  <time datetime={date.toISOString().slice(0, 10)}>{fmtShort(date)}</time>
+  <div>
+    <h3>{title}</h3>
+    <p>{blurb}</p>
+  </div>
 </a>
+
+<style>
+  .post {
+    display: grid;
+    grid-template-columns: 17% minmax(0, 1fr);
+    color: inherit;
+    text-decoration: none;
+    align-items: baseline;
+    padding: 18px 0;
+    border-top: 1px solid #d2e0ef;
+  }
+  time { font-size: 15px; font-variant-numeric: tabular-nums; color: #385476; }
+  h3 { font-size: 1em; font-weight: 700; letter-spacing: -.02em; line-height: 1.45; color: #195ab7; text-decoration: underline 1px; text-underline-offset: 4px; }
+  .post:hover h3, .post:focus-visible h3 { text-decoration-thickness: 2px; }
+  p { margin-top: 6px; font-size: .94em; }
+  @container (max-width: 650px) {
+    .post { display: block; }
+    time { display: block; margin-bottom: 5px; }
+  }
+</style>

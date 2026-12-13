@@ -1,19 +1,19 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
-// Shiki theme mapped to the design tokens (see artifacts/README.md):
-// keywords cool, strings/values warm, function names text, comments text-3 italic.
+// Shiki theme for article code blocks: ink on near-black inside the plum
+// toolbar. Keywords mint, strings and values peach, comments muted italic.
 const dbtlrTheme = {
   name: 'dbtlr',
   type: 'dark',
   colors: {
-    'editor.background': '#15181e',
-    'editor.foreground': '#9aa3b2',
+    'editor.background': '#101116',
+    'editor.foreground': '#e1e3e9',
   },
   tokenColors: [
     {
       scope: ['comment', 'punctuation.definition.comment'],
-      settings: { foreground: '#68707f', fontStyle: 'italic' },
+      settings: { foreground: '#a59db5', fontStyle: 'italic' },
     },
     {
       scope: [
@@ -24,7 +24,7 @@ const dbtlrTheme = {
         'storage.type',
         'storage.modifier',
       ],
-      settings: { foreground: '#3fa7e8' },
+      settings: { foreground: '#a7ead6' },
     },
     {
       scope: [
@@ -34,7 +34,12 @@ const dbtlrTheme = {
         'constant.character',
         'support.constant',
       ],
-      settings: { foreground: '#e8743f' },
+      settings: { foreground: '#ffb593' },
+    },
+    {
+      // Bare shell arguments read as plain text; only quoted strings are peach.
+      scope: ['string.unquoted.argument.shell', 'constant.other.option'],
+      settings: { foreground: '#e1e3e9' },
     },
     {
       scope: [
@@ -43,23 +48,39 @@ const dbtlrTheme = {
         'entity.name.tag.yaml',
         'entity.name.command.shell',
       ],
-      settings: { foreground: '#e7eaf0' },
+      settings: { foreground: '#fff6e9' },
     },
   ],
 };
 
 const LANG_LABELS = {
   ts: 'TypeScript',
+  typescript: 'TypeScript',
   js: 'JavaScript',
+  javascript: 'JavaScript',
+  json: 'JSON',
   yaml: 'YAML',
-  sh: 'shell',
-  bash: 'shell',
-  shell: 'shell',
+  yml: 'YAML',
+  rust: 'Rust',
+  rs: 'Rust',
+  sh: 'Shell',
+  bash: 'Shell',
+  shell: 'Shell',
+  zsh: 'Shell',
+  console: 'Shell',
+  // Plain text blocks show no language label.
+  text: '',
+  plaintext: '',
+  txt: '',
 };
 
-// Wraps every fenced code block in the design's chrome:
-// <figure class="code"><div class="code-bar">file · lang · copy</div><pre>…</pre></figure>
+// Short shell examples wrap at spaces on phones instead of scrolling sideways.
+const WRAPPED_LANGS = new Set(['sh', 'bash', 'shell', 'zsh', 'console']);
+
+// Wraps every fenced code block in the article chrome:
+// <figure class="code"><div class="code-bar">file · lang · Copy</div><pre>…</pre></figure>
 // The filename comes from the fence meta: ```ts title="retry.ts"
+// src/scripts/copy.js drives the Copy button.
 function codeChrome() {
   return {
     name: 'dbtlr-code-chrome',
@@ -74,11 +95,12 @@ function codeChrome() {
 
       const bar = el('div', { className: ['code-bar'] }, [
         ...(title ? [el('span', { className: ['code-file'] }, [text(title)])] : []),
-        el('span', { className: ['code-lang'] }, [text(label)]),
-        el('button', { className: ['code-copy'], type: 'button' }, [text('Copy')]),
+        ...(label ? [el('span', { className: ['code-lang'] }, [text(label)])] : []),
+        el('button', { className: ['code-copy'], type: 'button', ariaLive: 'polite' }, [text('Copy')]),
       ]);
 
-      root.children = [el('figure', { className: ['code'] }, [bar, ...root.children])];
+      const figure = { className: ['code'], ...(WRAPPED_LANGS.has(lang) ? { dataWrap: '' } : {}) };
+      root.children = [el('figure', figure, [bar, ...root.children])];
     },
   };
 }

@@ -12,6 +12,21 @@ assert.deepEqual(projects.map((item) => item.href), current.map(pathFor),
   'Search must list only the current stories in shelf order');
 assert.deepEqual(projects.map((item) => item.title),
   ['Heimdall', 'Handspike', 'Odin', 'Mimir', 'Loom', 'Hugi', 'Muninn', 'Norn', 'Skald']);
+assert.deepEqual(projects.map((item) => item.icon), current.map((slug) => `/illustrations/${slug}.svg`),
+  'Search should show the same illustrations as the tool shelf');
+assert.ok(search.some((item) => item.type === 'page' && item.href === '/writing/'),
+  'Writing must be findable even before the first post');
+const writing = await read('writing/index.html');
+const posts = search.filter((item) => item.type === 'post');
+if (!posts.length) assert.match(writing, /No posts yet/);
+for (const post of posts) {
+  assert.ok(writing.includes(`href="${post.href}"`), `Missing writing link for ${post.href}`);
+  assert.ok((await read(post.href.slice(1) + 'index.html')).includes('href="/writing/"'));
+}
+const missing = await read('404.html');
+assert.match(missing, /href="\/"[^>]*>\s*Back home/);
+assert.match(missing, /Search the site/);
+assert.match(missing, /href="\/writing\/"/);
 
 const saga = await read('projects/saga/index.html');
 assert.match(saga, /Retired/);
@@ -118,4 +133,4 @@ assert.equal((hugi.match(/<tr\b/g) ?? []).length, 11, 'Five attempts with two jo
 assert.equal((hugi.match(/<td[^>]*>Canceled<\/td>/g) ?? []).length, 3);
 assert.match(hugi, /1522/, 'The longest wait must include all 25 minutes and 22 seconds');
 
-console.log('Verified About, project navigation, search, previews, Hugi timings and legacy links.');
+console.log('Verified About, Writing, 404 links, project navigation, search, previews, Hugi timings and legacy links.');

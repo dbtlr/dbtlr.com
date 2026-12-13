@@ -10,6 +10,19 @@ deployed to **Cloudflare Workers** static assets.
 The site uses vanilla JavaScript for search, code copying, switching examples
 and exploring screenshots. Astro highlights fenced code with Shiki at build time.
 
+## Search and navigation
+
+Open search with the magnifying glass, `⌘K`, `Ctrl+K` or `/`. Use the arrow
+keys to select a result, Enter to open it and Escape to close search. The
+dialog uses the current page’s colors. It loads `/search.json` on first use.
+The index includes published posts, current tools with their illustrations,
+and links to Home, Tool shelf, Writing and About. A language match shows the
+language alongside the tool’s purpose.
+
+Writing stays available before the first post. Cloudflare serves the built
+`404.html` with status 404 for unknown paths, including nested ones. The
+legacy Artifacts URL still redirects to Muninn.
+
 ## Requirements
 
 - **Node 24**
@@ -122,6 +135,7 @@ pnpm check && pnpm build && pnpm check:projects
 ```
 
 The project check inspects built pages and search. It verifies the current roster,
+illustrated search entries, Writing links and empty state, 404 recovery links,
 selected examples, local media, About links, Hugi timings, story navigation and
 the legacy Saga and Artifacts URLs.
 
