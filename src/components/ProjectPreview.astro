@@ -1,0 +1,90 @@
+---
+import HugiTimings from './HugiTimings.astro';
+import PreviewImage from './PreviewImage.astro';
+import Terminal from './Terminal.astro';
+import type { Preview } from '../lib/previews';
+
+interface Props {
+  id: string;
+  preview: Preview;
+  source: string;
+}
+const { id, preview, source } = Astro.props;
+const panelId = (index: number) => `${id}-example-${index}`;
+---
+
+<figure data-preview>
+  <div class="controls" role="group" aria-label={preview.label} hidden>
+    {preview.steps.map((step, i) => (
+      <button type="button" data-step aria-controls={panelId(i)} aria-pressed={i === (preview.initial ?? 0)}>{step.label}</button>
+    ))}
+  </div>
+  {preview.steps.map((step, i) => (
+    <section data-panel id={panelId(i)} aria-label={step.label}>
+      <h2>{step.label}</h2>
+      {'command' in step ? <Terminal recording={step} /> :
+       'image' in step ? <PreviewImage {...step} id={`${panelId(i)}-image`} /> :
+       'rows' in step ? <dl>
+          {step.rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+       </dl> : <HugiTimings />}
+      <p class="note">{step.note}</p>
+    </section>
+  ))}
+  <figcaption>
+    {source}
+    {id === 'hugi' && <a href="https://github.com/dbtlr/hugi/tree/main/spike/ci-timing">See the measurements</a>}
+  </figcaption>
+</figure>
+
+<script>
+  for (const preview of document.querySelectorAll('[data-preview]')) {
+    const controls = preview.querySelector<HTMLElement>('.controls')!;
+    const buttons = controls.querySelectorAll<HTMLButtonElement>('button');
+    function select(selected: HTMLButtonElement) {
+      for (const button of buttons) {
+        const active = button === selected;
+        button.setAttribute('aria-pressed', String(active));
+        document.getElementById(button.getAttribute('aria-controls')!)!.hidden = !active;
+      }
+    }
+    for (const button of buttons) {
+      button.addEventListener('click', () => select(button));
+    }
+    select(controls.querySelector<HTMLButtonElement>('[aria-pressed="true"]')!);
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  figure { min-width: 0; color: #e7dcf8; }
+  .controls:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(14px, 2.1cqw, 24px);
+    border-bottom: 1px solid #574861;
+  }
+  button, h2 { font-weight: 700; font-size: clamp(14px, 1.85cqw, 17px); }
+  button {
+    min-width: 44px;
+    min-height: 44px;
+    border-bottom: 3px solid transparent;
+    color: #cbbddc;
+    cursor: pointer;
+    text-align: left;
+  }
+  button[aria-pressed="true"], button:hover, h2 { color: #ffb593; }
+  button[aria-pressed="true"] { border-color: currentColor; }
+  .controls:not([hidden]) ~ section h2 { display: none; }
+  .controls[hidden] ~ section { margin-top: 1.2em; }
+  .controls[hidden] ~ section h2 { margin-bottom: .6em; }
+  section:not(:has([data-image])) { padding-top: 14px; }
+  dl > div + div { margin-top: .7em; padding-top: .7em; border-top: 1px solid #594d69; }
+  dt { color: #a7ead6; font-size: max(14px, .93em); }
+  dd { margin-top: .25em; font-size: 1.08em; font-weight: 700; line-height: 1.4; color: #fff6e9; }
+  .note { margin: 10px 0 6px; font-size: max(14px, .94em); color: #eee6f7; }
+  figcaption { color: #c2b4d2; font-size: max(14px, .83em); }
+  a { display: flex; width: fit-content; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+  @container (max-width: 650px) {
+    section:not(:has([data-image])) { padding-top: 10px; }
+  }
+</style>

@@ -13,17 +13,8 @@ order: 8
 tagline: "How many drafts do I have?"
 links:
   github: https://github.com/dbtlr/norn-next
-facts:
-  - label: Query
-    value: "norn count --vault notes --by status --eq type:article"
-    mono: true
-  - label: Draft
-    value: "6 articles"
-  - label: Published
-    value: "12 articles"
-  - label: Missing status
-    value: "1 article to check"
-demo: "An example article collection"
+facts: []
+demo: "Recorded from Norn using a temporary vault of 25 fictional notes"
 ---
 
 ## A missing field is an answer too

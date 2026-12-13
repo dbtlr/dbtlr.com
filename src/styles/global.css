@@ -35,7 +35,7 @@
   body {
     @apply bg-bg text-text font-sans antialiased min-h-screen flex flex-col;
   }
-  body:has(.site.home, .site.shelf) { background: #dde5ee; }
+  body:has(.site.home, .site.about, .site.shelf) { background: #dde5ee; }
   body:has(.site.story) { background: #251d32; }
   :is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   p { text-wrap: pretty; }

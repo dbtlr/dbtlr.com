@@ -5,7 +5,7 @@ interface Props {
   title: string;
   description?: string;
   current?: 'writing' | 'projects' | 'about';
-  theme?: 'home' | 'shelf' | 'story' | 'editorial';
+  theme?: 'home' | 'about' | 'shelf' | 'story' | 'editorial';
 }
 
 const { title, description, current, theme = 'editorial' } = Astro.props;
@@ -24,7 +24,7 @@ const { title, description, current, theme = 'editorial' } = Astro.props;
     <div class:list={['site', theme]}>
       <header>
         <a class="brand" href="/">
-          <span class="avatar" aria-hidden="true">DB</span>
+          {theme !== 'about' && <span class="avatar" aria-hidden="true">DB</span>}
           Drew Butler
         </a>
         <nav aria-label="Main">
@@ -71,7 +71,11 @@ const { title, description, current, theme = 'editorial' } = Astro.props;
     letter-spacing: -.012em;
   }
   .home { color: #163868; background: #fafdff; }
-  .home header { background: #e7f2fc; }
+  .about { color: #163868; background: #fbfdff; }
+  .about main { flex: none; }
+  .about nav { gap: max(16px, 3cqw); }
+  .about footer { margin: 0; padding-inline: var(--edge); gap: max(18px, 3cqw); flex-wrap: wrap; }
+  .home header, .about header { background: #e7f2fc; }
   .shelf { color: #24273c; background: #faf7e9; }
   .story { color: #fff6e9; background: #251d32; }
   .editorial main { padding-bottom: 4rem; }

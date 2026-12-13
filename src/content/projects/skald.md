@@ -13,14 +13,8 @@ order: 9
 tagline: "Start with the diff"
 links:
   github: https://github.com/dbtlr/skald
-facts:
-  - label: Commit message
-    value: "sk commit --dry-run"
-    mono: true
-  - label: Pull request
-    value: "sk pr --dry-run"
-    mono: true
-demo: "Preview a draft"
+facts: []
+demo: "Recorded Git and Skald output with sample replies from a test provider"
 ---
 
 ## The part Git can’t tell you

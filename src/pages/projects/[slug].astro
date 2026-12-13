@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
-import HugiTimings from '../../components/HugiTimings.astro';
+import ProjectPreview from '../../components/ProjectPreview.astro';
+import { previews } from '../../lib/previews';
 import Base from '../../layouts/Base.astro';
 import { currentProjects } from '../../lib/projects';
 
@@ -17,21 +18,24 @@ export async function getStaticPaths() {
 }
 
 const { project, next } = Astro.props;
+const preview = previews[project.id];
 const { Content } = await render(project);
 const { name, icon, blurb, tagline, description, demo, facts, links } = project.data;
 ---
 <Base title={`${name} | Drew Butler`} description={blurb} current="projects" theme="story">
   {next ? (
     <article>
-      <section class="feature">
-        <div>
+      <section class:list={["feature", { wide: preview?.wide }]}>
+        <div class="intro">
           <div class="project-name"><img src={icon} width="200" height="162" alt="" />{name}</div>
           <h1>{tagline}</h1>
-          {description.trim().split(/\n\n+/).map((paragraph) => <p>{paragraph}</p>)}
+          <div class="prose">{description.trim().split(/\n\n+/).map((paragraph) => <p>{paragraph}</p>)}</div>
         </div>
-        <figure>
-          <figcaption>{demo}</figcaption>
-          {project.id === 'hugi' ? <HugiTimings /> : (
+        {preview ? (
+          <ProjectPreview id={project.id} preview={preview} source={demo} />
+        ) : (
+          <figure>
+            <figcaption>{demo}</figcaption>
             <dl>
               {facts.map(({ label, value, mono }) => (
                 <div>
@@ -40,8 +44,8 @@ const { name, icon, blurb, tagline, description, demo, facts, links } = project.
                 </div>
               ))}
             </dl>
-          )}
-        </figure>
+          </figure>
+        )}
       </section>
       <section class="closing">
         <Content />
@@ -64,7 +68,17 @@ const { name, icon, blurb, tagline, description, demo, facts, links } = project.
 
 <style>
   article { margin: 1.7cqw var(--edge) 0; }
-  .feature { display: grid; grid-template-columns: 45% 49%; justify-content: space-between; align-items: center; margin-bottom: 4cqw; }
+  .feature { margin-bottom: 5cqw; }
+  .feature:not(.wide), .wide .intro {
+    display: grid;
+    grid-template-columns: 42% 53%;
+    justify-content: space-between;
+    align-items: start;
+  }
+  .wide .intro { margin-bottom: 2cqw; }
+  .wide .project-name { grid-column: 1 / -1; }
+  .wide .prose { margin-top: 1.3cqw; }
+  .feature:not(.wide) > :global(figure) { margin-top: 6cqw; }
   .project-name {
     display: flex;
     align-items: center;
@@ -75,9 +89,9 @@ const { name, icon, blurb, tagline, description, demo, facts, links } = project.
     letter-spacing: -.025em;
   }
   .project-name img { width: 3.6em; margin-left: -.34em; }
-  h1 { font: 700 7.6cqw/.96 'Barlow Condensed', sans-serif; letter-spacing: -.026em; margin: 1.3cqw 0 2.5cqw; text-wrap: balance; }
-  article :global(p) { color: #ede5f6; max-width: 63ch; }
-  article :global(p + p) { margin-top: 1em; }
+  h1 { font: 700 7cqw/.96 'Barlow Condensed', sans-serif; letter-spacing: -.026em; margin: 1.3cqw 0 2.5cqw; text-wrap: balance; }
+  .prose p, .closing :global(p), .archive :global(p) { color: #ede5f6; max-width: 66ch; }
+  .prose p + p, .closing :global(p + p), .archive :global(p + p) { margin-top: 1em; }
   figure { color: #e7dcf8; min-width: 0; }
   figcaption { font-size: 1.16em; letter-spacing: -.03em; font-weight: 700; }
   dl { margin-top: .87em; }
@@ -101,9 +115,11 @@ const { name, icon, blurb, tagline, description, demo, facts, links } = project.
   }
   article a:hover { text-decoration: underline; }
   article a:focus-visible { outline-color: #ffab88; }
-  @container (max-width: 700px) {
-    .feature { display: block; margin-block: 10px 28px; }
+  @container (max-width: 650px) {
+    .feature:not(.wide), .wide .intro { display: block; }
+    .feature { margin-block: 10px 28px; }
+    .feature:not(.wide) > :global(figure), .wide > :global(figure) { margin-top: 12px; }
     figure { margin: 28px auto 0; max-width: 460px; }
-    h1 { font-size: clamp(42px, 13.5cqw, 64px); margin: 10px 0 18px; }
+    h1 { font-size: clamp(36px, 11cqw, 56px); margin: 8px 0 14px; }
   }
 </style>

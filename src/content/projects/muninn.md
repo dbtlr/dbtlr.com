@@ -13,14 +13,8 @@ order: 7
 tagline: "Which draft did we pick?"
 links:
   github: https://github.com/dbtlr/muninn
-facts:
-  - label: First draft
-    value: "Three homepage directions"
-  - label: Second draft
-    value: "A connected site"
-  - label: What stays available
-    value: "Both designs, at separate links"
-demo: "One design collection"
+facts: []
+demo: "Original site drafts and a local preview of their Muninn gallery"
 ---
 
 ## This site is an example

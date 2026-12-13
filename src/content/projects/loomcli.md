@@ -13,16 +13,8 @@ order: 5
 tagline: "I kept building the same toolkit"
 links:
   github: https://github.com/dbtlr/loomcli
-facts:
-  - label: At my terminal
-    value: "mimir overview"
-    mono: true
-  - label: In a pipe
-    value: "mimir overview | jq -r '.next.tasks[].id'"
-    mono: true
-  - label: Through MCP
-    value: "The overview tool uses the same command."
-demo: "How Mimir uses Loom"
+facts: []
+demo: "Recorded with Loom’s textstat example and Mimir’s Aurora demo"
 ---
 
 ## MCP from the same definition

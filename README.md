@@ -7,9 +7,8 @@ description: "Development, content authoring, and deployment workflow for dbtlr.
 Personal site for [dbtlr.com](https://dbtlr.com) — an illustrated portfolio, tool shelf and blog. Built as a fully static site with **Astro 6** and **Tailwind 4**,
 deployed to **Cloudflare Workers** static assets.
 
-No client framework ships: the only browser JS is a ⌘K search palette and code-copy
-buttons (`src/scripts/`). Code blocks are highlighted at build time with Shiki using a
-custom theme mapped to the design tokens.
+The site uses vanilla JavaScript for search, code copying, switching examples
+and exploring screenshots. Astro highlights fenced code with Shiki at build time.
 
 ## Requirements
 
@@ -34,10 +33,22 @@ use the same `order` values. Set `status` to `retired` to keep a page accessible
 by URL without listing it. Keep links to private repositories out of the content.
 
 Use `blurb` for the shelf, `short` for search and `tagline` for the story heading.
-Separate paragraphs in `description` with blank lines. The example uses `demo`
-as a caption and `facts` for its rows. Set `mono` on command examples. Hugi has
-a timing chart and a text table drawn from the same measurements. The Markdown
-body closes the story. Illustrations live under `public/illustrations/`.
+Separate paragraphs in `description` with blank lines. The Markdown body closes
+the story. Illustrations live under `public/illustrations/`.
+
+The examples in `src/lib/previews.ts` use local screenshots, recorded terminal
+output, short exchanges and Hugi’s timing chart. The chart and its text table
+share one set of measurements. All steps are readable without JavaScript.
+Use `demo` to credit the source or label simulated data. For a simple story
+without a custom preview, `demo` captions the `facts` rows and `mono` marks
+command examples.
+
+Use fictional fixtures for captures. Check images for private details and strip
+metadata before adding them to `public/previews/`. Record commands in an
+isolated terminal with color enabled. In `src/lib/recordings.ts`, keep the
+printed whitespace, glyphs and emphasis, including plain output from pipes.
+The terminal renders escaped text. The site never executes these commands
+or contacts a running service to display an example.
 
 The homepage follows the order of the `highlights` entries in
 `src/pages/index.astro`, independently of the shelf. Each highlighted slug
@@ -111,7 +122,8 @@ pnpm check && pnpm build && pnpm check:projects
 ```
 
 The project check inspects built pages and search. It verifies the current roster,
-the story loop, illustration paths, Hugi timings, and legacy Saga and Artifacts URLs.
+selected examples, local media, About links, Hugi timings, story navigation and
+the legacy Saga and Artifacts URLs.
 
 ## Project structure
 
@@ -121,8 +133,8 @@ wrangler.jsonc          Cloudflare Worker (static assets from ./dist)
 src/
   pages/                routes — home, about, projects, writing, feed.xml, search.json, 404
   layouts/Base.astro    shared page shell
-  lib/                  current project selection and order, dates and reading time
-  components/           SectionHead, PostRow, HugiTimings
+  lib/                  project ordering, preview data, terminal captures and writing helpers
+  components/           writing, previews, terminal output, images and Hugi timings
   content/              Markdown content collections (projects/ populated; writing/ pending)
   content.config.ts     collection schemas (zod) — writing + projects
   scripts/              vanilla JS — search.js (⌘K palette), copy.js (code copy)

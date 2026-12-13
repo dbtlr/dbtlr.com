@@ -11,16 +11,8 @@ lang: TypeScript
 status: early
 order: 2
 tagline: "One request, a plan for each machine"
-facts:
-  - label: Request
-    value: "Update the shared shell settings"
-  - label: Desktop
-    value: "Applied and verified"
-  - label: Build machine
-    value: "Already up to date"
-  - label: Laptop
-    value: "Applied at the next check-in"
-demo: "Example change record"
+facts: []
+demo: "Handspike CLI with a local test hub and a simulated agent"
 ---
 
 ## Keeping the fleet in sync

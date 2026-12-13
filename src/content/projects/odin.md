@@ -13,14 +13,8 @@ order: 3
 tagline: "Who do my agents ask?"
 links:
   github: https://github.com/dbtlr/odin
-facts:
-  - label: From me
-    value: "“What should we tackle next across my Mimir boards?”"
-  - label: From a coding agent
-    value: "“Where is this service running? Can you deploy my change?”"
-  - label: From another project
-    value: "“Can you profile the production database and tell me why this query is slow?”"
-demo: "Requests I’m designing Odin for"
+facts: []
+demo: "Illustrative conversations for a planned workflow"
 ---
 
 ## When Heimdall raises an alert

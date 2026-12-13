@@ -34,7 +34,15 @@ for (const [page, expected] of [
     assert.match(await read(icon), /<svg\b/);
   }
 }
-assert.ok(!(await read('about/index.html')).includes(pathFor('saga')));
+const about = await read('about/index.html');
+assert.ok(!about.includes(pathFor('saga')));
+assert.deepEqual(storyLinks(about), [pathFor('mimir')]);
+for (const destination of ['mailto:hi@dbtlr.com', 'https://github.com/dbtlr', 'https://linkedin.com/in/drewbutler']) {
+  assert.ok(about.includes(`href="${destination}"`), `Missing About contact ${destination}`);
+}
+assert.match(about, /src="\/portrait.jpg"/);
+assert.match(about, /src="\/illustrations\/brooklyn.svg"/);
+assert.match(about, /aria-label="Search"/);
 assert.match(await read('projects/artifacts/index.html'), /url=\/projects\/muninn\//i);
 
 const home = await read('index.html');
@@ -63,7 +71,45 @@ for (const [index, slug] of current.entries()) {
   }
 }
 assert.match(await read('projects/mimir/index.html'), /progressive disclosure/i);
-assert.match(await read('projects/loomcli/index.html'), /mimir overview \| jq/);
+const steps = {
+  heimdall: ['Machines', 'Agent spend'],
+  handspike: ['Plan', 'Apply', 'Verify'],
+  odin: ['Deploy', 'Investigate', 'Plan'],
+  mimir: ['Project', 'Task', 'Evidence'],
+  loomcli: ['Table', 'Help', 'Mimir', 'Pipe'],
+  hugi: ['Hosted jobs', 'Local run'],
+  muninn: ['Gallery', 'Home', 'Story', 'Shelf'],
+  norn: ['All notes', 'Articles'],
+  skald: ['Staged diff', 'Suggestions', 'With context'],
+};
+
+const imageCounts = { heimdall: 2, mimir: 1, muninn: 4 };
+for (const [slug, labels] of Object.entries(steps)) {
+  const story = await read(`projects/${slug}/index.html`);
+  const controls = [...story.matchAll(/<button\b[^>]*\bdata-step\b[^>]*>([^<]+)<\/button>/g)];
+  assert.deepEqual(controls.map(([, label]) => label), labels, `${slug} needs its preview controls`);
+  const targets = controls.map(([button]) => button.match(/aria-controls="([^"]+)"/)?.[1]);
+  assert.equal(new Set(targets).size, labels.length);
+  for (const id of targets) {
+    assert.ok(id && story.includes(`id="${id}"`), `${slug} missing preview panel ${id}`);
+  }
+  const selected = controls.filter(([button]) => button.includes('aria-pressed="true"'));
+  assert.equal(selected.length, 1, `${slug} needs one initial example`);
+  const images = [...story.matchAll(/<img\b[^>]*\bsrc="(\/previews\/[^"]+)"/g)];
+  assert.equal(images.length, imageCounts[slug] ?? 0, slug);
+  for (const [, src] of images) {
+    const bytes = await readFile(new URL(src.slice(1), root));
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', src);
+  }
+}
+
+const loom = await read('projects/loomcli/index.html');
+assert.match(loom, /mimir overview -s AUR \| jq/);
+assert.match(loom, /textstat --help/);
+assert.match(loom, /<span[^>]*class="[^"]*highlight[^"]*"[^>]*>total<\/span>/, 'Loom highlights its total');
+assert.match(loom, /<span[^>]*class="[^"]*italic[^"]*"[^>]*>\[options\]<\/span>/);
+assert.match(loom, /AUR-11\s+AUR-28/, 'The pipe returns only the ready IDs');
+assert.match(loom, /▶ in_progress/, 'The terminal displays the real status glyph');
 assert.match(await read('projects/heimdall/index.html'), /model list prices/);
 
 const hugi = await read('projects/hugi/index.html');
@@ -72,4 +118,4 @@ assert.equal((hugi.match(/<tr\b/g) ?? []).length, 11, 'Five attempts with two jo
 assert.equal((hugi.match(/<td[^>]*>Canceled<\/td>/g) ?? []).length, 3);
 assert.match(hugi, /1522/, 'The longest wait must include all 25 minutes and 22 seconds');
 
-console.log('Verified the homepage, shelf, search, story loop, Hugi timings and legacy links.');
+console.log('Verified About, project navigation, search, previews, Hugi timings and legacy links.');

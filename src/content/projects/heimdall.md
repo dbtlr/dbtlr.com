@@ -13,16 +13,8 @@ order: 1
 tagline: "How’s the fleet doing?"
 links:
   github: https://github.com/dbtlr/heimdall
-facts:
-  - label: Health
-    value: "One build machine low on disk"
-  - label: Services
-    value: "Test runner restarted"
-  - label: Updates
-    value: "Two machines one version behind"
-  - label: Estimated agent spend today
-    value: "Loom $12.40 and Mimir $8.15"
-demo: "Example fleet snapshot"
+facts: []
+demo: "Heimdall dashboard components with fictional machines and costs"
 ---
 
 ## The work running on those machines
