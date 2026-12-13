@@ -1,0 +1,38 @@
+---
+import '@fontsource/jetbrains-mono/latin-400-italic.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
+import type { Recording } from '../lib/recordings';
+
+interface Props { recording: Recording }
+const { command, output, aligned } = Astro.props.recording;
+---
+<div class="terminal">
+  <pre><code><span class="prompt" aria-hidden="true">$ </span>{command}</code></pre>
+  <pre class:list={['result', { aligned }]} tabindex={aligned ? 0 : undefined}>{output.map((run) => typeof run === 'string' ? run : <span class={run[0]}>{run[1]}</span>)}</pre>
+</div>
+
+<style>
+  .terminal {
+    background: #101116;
+    border: 1px solid #61546d;
+    border-radius: 10px;
+    padding: clamp(13px, 2.2cqw, 22px);
+    color: #e1e3e9;
+    font: 400 clamp(13px, 1.86cqw, 16px)/1.5 var(--font-mono);
+    font-variant-ligatures: none;
+    letter-spacing: 0;
+  }
+  pre, code { font: inherit; white-space: break-spaces; overflow-wrap: anywhere; }
+  .prompt { color: #aaa5b4; user-select: none; }
+  .result { margin-top: 1em; }
+  .aligned { white-space: pre; overflow-x: auto; }
+  .aligned:focus-visible { outline: 2px solid #ffb593; outline-offset: 3px; }
+  .dim { color: #8b93a3; }
+  .highlight { color: #c97b36; }
+  .bold { font-weight: 700; }
+  .italic { font-style: italic; }
+  .inverse { color: #101116; background: #e1e3e9; }
+  .ansi1 { color: #ff7774; }
+  .ansi2 { color: #85cf88; }
+  .ansi6 { color: #66cce4; }
+</style>

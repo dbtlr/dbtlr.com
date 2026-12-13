@@ -1,0 +1,64 @@
+---
+// Hosted attempts for the same Loom commit. A canceled job never got a runner.
+const jobs = [
+  { wait: 4, run: 349 }, { wait: 305, run: 475 },
+  { wait: 1025, run: null }, { wait: 901, run: null },
+  { wait: 304, run: 492 }, { wait: 303, run: 502 },
+  { wait: 1522, run: null }, { wait: 1290, run: 516 },
+  { wait: 604, run: 377 }, { wait: 604, run: 395 },
+];
+const width = (seconds: number) => seconds * 99 / 600;
+const attempt = (index: number) => Math.floor(index / 2) + 1;
+---
+<p>Bun is first in each pair, then Node.</p>
+<svg viewBox="0 0 378 246" aria-hidden="true" fill="currentColor" font-size="17">
+  <defs>
+    <pattern id="queue" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(40)">
+      <rect width="5" height="5" fill="#423454" />
+      <rect width="2" height="5" fill="#bfa1f7" />
+    </pattern>
+  </defs>
+  {[0, 10, 20, 30].map((minute) => (
+    <g transform={`translate(${54 + width(minute * 60)} 0)`}>
+      <path d="M0 25V238" stroke="#82708f" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="2 4" />
+      <text x={minute === 30 ? -4 : 0} y="14" text-anchor="middle">{minute}{minute === 30 && ' min'}</text>
+    </g>
+  ))}
+  {jobs.map(({ wait, run }, index) => (
+    <g transform={`translate(54 ${29 + 17 * index + 9 * Math.floor(index / 2)})`}>
+      {index % 2 === 0 && <text x="-52" y="18">Try {attempt(index)}</text>}
+      <rect width={width(wait)} height="12" fill="url(#queue)" />
+      {run === null
+        ? <path transform={`translate(${width(wait)} 0)`} d="M5 1l10 10m-10 0l10-10" stroke="#ff946c" stroke-width="2.6" />
+        : <rect x={width(wait)} width={width(run)} height="12" fill="#8fe8ce" />}
+    </g>
+  ))}
+</svg>
+<div class="legend" aria-hidden="true"><span>Waiting</span><span>Running</span><span>Canceled</span></div>
+<div class="sr-only">
+  <table>
+    <caption>Hosted macOS jobs on the same Loom commit, in seconds</caption>
+    <thead><tr><th>Attempt</th><th>Job</th><th>Wait</th><th>Run</th></tr></thead>
+    <tbody>
+      {jobs.map(({ wait, run }, index) => (
+        <tr><td>{attempt(index)}</td><td>{index % 2 === 0 ? 'Bun' : 'Node'}</td><td>{wait}</td><td>{run ?? 'Canceled'}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  p { color: #c7bcd8; font-size: max(14px, .92em); margin: 8px 0 1.2em; }
+  svg { max-width: 420px; width: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: .5em 1.2em; margin: .6em 0 1em; font-size: max(14px, .9em); }
+  span::before {
+    content: '';
+    display: inline-block;
+    width: .8em;
+    height: .8em;
+    margin-right: .4em;
+    background: repeating-linear-gradient(130deg, #bfa1f7 0 2px, #423454 2px 5px);
+  }
+  span:nth-child(2)::before { background: #8fe8ce; border-radius: 50%; }
+  span:last-child::before { content: '×'; background: none; color: #ff946c; font-weight: 700; line-height: .6; font-size: 1.3em; margin-right: .15em; }
+</style>

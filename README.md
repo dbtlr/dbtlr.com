@@ -4,13 +4,24 @@ description: "Development, content authoring, and deployment workflow for dbtlr.
 
 # dbtlr.com
 
-Personal site for [dbtlr.com](https://dbtlr.com) — a calm, typography-led dark-mode
-portfolio and blog. Built as a fully static site with **Astro 6** and **Tailwind 4**,
+Personal site for [dbtlr.com](https://dbtlr.com) — an illustrated portfolio, tool shelf and blog. Built as a fully static site with **Astro 6** and **Tailwind 4**,
 deployed to **Cloudflare Workers** static assets.
 
-No client framework ships: the only browser JS is a ⌘K search palette and code-copy
-buttons (`src/scripts/`). Code blocks are highlighted at build time with Shiki using a
-custom theme mapped to the design tokens.
+The site uses vanilla JavaScript for search, code copying, switching examples
+and exploring screenshots. Astro highlights fenced code with Shiki at build time.
+
+## Search and navigation
+
+Open search with the magnifying glass, `⌘K`, `Ctrl+K` or `/`. Use the arrow
+keys to select a result, Enter to open it and Escape to close search. The
+dialog uses the current page’s colors. It loads `/search.json` on first use.
+The index includes published posts, current tools with their illustrations,
+and links to Home, Tool shelf, Writing and About. A language match shows the
+language alongside the tool’s purpose.
+
+Writing stays available before the first post. Cloudflare serves the built
+`404.html` with status 404 for unknown paths, including nested ones. The
+legacy Artifacts URL still redirects to Muninn.
 
 ## Requirements
 
@@ -26,6 +37,36 @@ pnpm build      # static build to ./dist
 pnpm preview    # serve the built ./dist locally
 pnpm check      # astro check (type checking)
 ```
+
+## Project stories
+
+Each Markdown file under `src/content/projects/` supplies a project page. The
+filename is its URL slug. The tool shelf, search results and next-story links
+use the same `order` values. Set `status` to `retired` to keep a page accessible
+by URL without listing it. Keep links to private repositories out of the content.
+
+Use `blurb` for the shelf, `short` for search and `tagline` for the story heading.
+Separate paragraphs in `description` with blank lines. The Markdown body closes
+the story. Illustrations live under `public/illustrations/`.
+
+The examples in `src/lib/previews.ts` use local screenshots, recorded terminal
+output, short exchanges and Hugi’s timing chart. The chart and its text table
+share one set of measurements. All steps are readable without JavaScript.
+Use `demo` to credit the source or label simulated data. For a simple story
+without a custom preview, `demo` captions the `facts` rows and `mono` marks
+command examples.
+
+Use fictional fixtures for captures. Check images for private details and strip
+metadata before adding them to `public/previews/`. Record commands in an
+isolated terminal with color enabled. In `src/lib/recordings.ts`, keep the
+printed whitespace, glyphs and emphasis, including plain output from pipes.
+The terminal renders escaped text. The site never executes these commands
+or contacts a running service to display an example.
+
+The homepage follows the order of the `highlights` entries in
+`src/pages/index.astro`, independently of the shelf. Each highlighted slug
+needs a current story. When either list changes, update its expected links
+in `scripts/check-projects.mjs`.
 
 ## Writing sync
 
@@ -94,7 +135,9 @@ pnpm check && pnpm build && pnpm check:projects
 ```
 
 The project check inspects built pages and search. It verifies the current roster,
-the retained Saga retirement page, and the removal of fixed version badges.
+illustrated search entries, Writing links and empty state, 404 recovery links,
+selected examples, local media, About links, Hugi timings, story navigation and
+the legacy Saga and Artifacts URLs.
 
 ## Project structure
 
@@ -104,7 +147,8 @@ wrangler.jsonc          Cloudflare Worker (static assets from ./dist)
 src/
   pages/                routes — home, about, projects, writing, feed.xml, search.json, 404
   layouts/Base.astro    shared page shell
-  components/           SectionHead, PostRow
+  lib/                  project ordering, preview data, terminal captures and writing helpers
+  components/           search, writing, previews, terminal output, images and Hugi timings
   content/              Markdown content collections (projects/ populated; writing/ pending)
   content.config.ts     collection schemas (zod) — writing + projects
   scripts/              vanilla JS — search.js (⌘K palette), copy.js (code copy)

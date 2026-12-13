@@ -1,15 +1,18 @@
-// Copy buttons for code blocks
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('.code-copy');
-  if (!btn) return;
-  var pre = btn.closest('.code').querySelector('pre');
-  if (!pre) return;
-  navigator.clipboard.writeText(pre.innerText).then(function () {
-    btn.textContent = 'Copied';
-    btn.classList.add('ok');
-    setTimeout(function () {
-      btn.textContent = 'Copy';
-      btn.classList.remove('ok');
-    }, 1600);
-  });
+document.addEventListener('click', async (event) => {
+  const button = event.target.closest('.code-copy');
+  if (!button || button.getAttribute('aria-disabled') === 'true') return;
+  const pre = button.closest('.code').querySelector('pre');
+  button.setAttribute('aria-disabled', 'true');
+  try {
+    await navigator.clipboard.writeText(pre.textContent);
+    button.textContent = 'Copied';
+    button.classList.add('ok');
+  } catch {
+    button.textContent = 'Copy failed';
+  }
+  setTimeout(() => {
+    button.removeAttribute('aria-disabled');
+    button.textContent = 'Copy';
+    button.classList.remove('ok');
+  }, 1600);
 });

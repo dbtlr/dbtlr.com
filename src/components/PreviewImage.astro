@@ -1,0 +1,88 @@
+---
+interface Props {
+  id: string;
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
+  crop?: boolean;
+}
+const { id, image, alt, width, height, crop } = Astro.props;
+const src = `/previews/${image}.webp`;
+---
+<div data-image class:list={{ crop, draft: image.startsWith("muninn-") }}>
+  <div class="zoom-controls" hidden>
+    <span id={`${id}-hint`}></span>
+    <button type="button" aria-expanded="false" aria-controls={id} data-zoom
+      data-expanded={crop ? 'Show task crop' : 'Fit to frame'}>
+      {crop ? 'Explore full console' : 'Enlarge image'}
+    </button>
+  </div>
+  <div class="viewport" role="group" aria-label={alt} id={id} aria-describedby={`${id}-hint`}>
+    <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+  </div>
+  <noscript><a href={src}>Open full image</a></noscript>
+</div>
+
+<script>
+  for (const frame of document.querySelectorAll<HTMLElement>('[data-image]')) {
+    const controls = frame.querySelector<HTMLElement>('.zoom-controls')!;
+    const button = controls.querySelector('button')!;
+    const hint = controls.querySelector('span')!;
+    const viewport = frame.querySelector<HTMLElement>('.viewport')!;
+    const image = viewport.querySelector('img')!;
+    const label = button.textContent;
+
+    function describeOverflow() {
+      const x = viewport.scrollWidth > viewport.clientWidth;
+      const y = viewport.scrollHeight > viewport.clientHeight;
+      const axes = [x && 'sideways', y && 'down'].filter(Boolean).join(' and ');
+      hint.textContent = axes && frame.classList.contains('expanded') ? 'Scroll ' + axes : '';
+    }
+
+    function toggle() {
+      const expanded = frame.classList.toggle('expanded');
+      button.setAttribute('aria-expanded', String(expanded));
+      button.textContent = expanded ? button.dataset.expanded! : label;
+      viewport.tabIndex = expanded ? 0 : -1;
+      viewport.scrollTo(0, 0);
+      describeOverflow();
+    }
+
+    const observer = new ResizeObserver(describeOverflow);
+    observer.observe(viewport);
+    observer.observe(image);
+    button.addEventListener('click', toggle);
+    image.addEventListener('click', toggle);
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .zoom-controls:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  span { color: #a7ead6; font-size: 14px; }
+  button, a {
+    min-height: 44px;
+    color: #ffba99;
+    font: 700 14px/1.4 'DM Sans', sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .viewport { position: relative; border: 1px solid #726080; border-radius: 9px; overflow: hidden; }
+  .viewport:focus-visible { outline: 3px solid #ffb593; outline-offset: 3px; }
+  img { width: 100%; max-width: none; cursor: zoom-in; }
+  .crop:not(.expanded) .viewport { aspect-ratio: 900 / 334; }
+  .crop:not(.expanded) img { position: absolute; width: 160%; left: -44.3%; top: -125%; }
+  .expanded .viewport { overflow: auto; max-height: 645px; }
+  .expanded img { width: 145%; cursor: zoom-out; }
+  .expanded.draft img { width: max(145%, 760px); }
+  .expanded.crop .viewport { max-height: 690px; }
+  .expanded.crop img { width: max(1440px, 185%); }
+  @container (max-width: 560px) {
+    .crop:not(.expanded) .viewport { aspect-ratio: 444 / 357; }
+    .crop:not(.expanded) img { width: 324.32%; left: -91.9%; top: -117%; }
+    .expanded.crop img { width: 1040px; }
+  }
+</style>

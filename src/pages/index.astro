@@ -1,34 +1,70 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import SectionHead from '../components/SectionHead.astro';
+import { currentProjects } from '../lib/projects';
 
-const projects = (await getCollection('projects', ({ data }) => data.status !== 'retired')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const highlights: Record<string, string> = {
+  mimir: 'I plan with agents in Mimir. They record what we chose and why, so the next agent can look up just what it needs.',
+  loomcli: 'Loom is my framework for agent-first CLIs. The tools look familiar to people, and agents can do more in fewer calls.',
+  heimdall: 'Heimdall shows me how my fleet is doing, from a disk that’s filling up to what my agents are spending on each project.',
+};
+const projects = await currentProjects();
+const featured = Object.keys(highlights).map((id) => {
+  const project = projects.find((entry) => entry.id === id);
+  if (!project) throw new Error(`Missing current project "${id}". Update the homepage highlights.`);
+  return project;
+});
 ---
-<Base title="Drew Butler" description="Drew Butler, a product-focused engineer and engineering leader building open-source tooling for agentic, AI-native development.">
-  <div class="col">
-    <section class="pt-22 pb-16 max-md:pt-13 max-md:pb-10">
-      <h1 class="m-0 mb-5 text-[40px] leading-[1.18] font-semibold tracking-[-0.015em] max-md:text-3xl">I build tools for AI-native development.</h1>
-      <p class="m-0 mb-5 text-[17px] leading-[1.65] text-text-2 max-md:text-[15.5px]">
-        I’m Drew Butler, a product-focused engineer and engineering leader based in Brooklyn. I like working close to a problem: understanding what people need, figuring out what matters, and building something useful.
-      </p>
-      <p class="m-0 text-[17px] leading-[1.65] text-text-2 max-md:text-[15.5px]">
-        The way we build software is changing. Developers are no longer the only users of our tools. Agents are becoming users too. That affects how we design interfaces, workflows, documentation, and developer tools. I spend a lot of my time in TypeScript, building with agents, and creating open-source tools that help both people and agents get more done.
-      </p>
-    </section>
-
-    <SectionHead label="Selected projects" href="/projects/" linkText="All projects →" />
-    {projects.map((project) => (
-      <a class="group grid grid-cols-[132px_1fr] gap-3.5 items-start py-4 border-b border-line max-md:grid-cols-1 max-md:gap-y-1" href={`/projects/${project.id}/`}>
-        <b class="inline-flex items-center gap-2 text-base font-semibold transition-colors duration-120 group-hover:text-accent-cool">
-          {project.data.icon && <img src={project.data.icon} width="24" height="24" alt="" class="shrink-0" />}
-          {project.data.name}
-        </b>
-        <span>
-          <span class="block text-sm text-text-2">{project.data.blurb}</span>
-          <em class="block not-italic font-mono text-[11.5px] text-accent-warm mt-1.5">{project.data.lang}</em>
-        </span>
+<Base title="Drew Butler" theme="home" description="Drew Butler, a software engineer in Brooklyn building tools for working with agents, from the first project plan to the machines that run the code.">
+  <section class="intro">
+    <div>
+      <h1>Hi, I’m Drew.</h1>
+      <p>I’m a software engineer in Brooklyn. I’ve spent years leading engineering teams. I build tools for working with agents, from the first project plan to the machines that run the code.</p>
+    </div>
+    <img src="/illustrations/brooklyn.svg" width="350" height="267" alt="Brooklyn rooftops and a water tower at sunset" />
+  </section>
+  <section class="featured">
+    <h2>Tools I use most</h2>
+    {featured.map(({ id, data }) => (
+      <a href={`/projects/${id}/`}>
+        <img src={data.icon} alt="" width="200" height="162" />
+        <strong>{data.name}</strong>
+        <p>{highlights[id]}</p>
+        <span aria-hidden="true">›</span>
       </a>
     ))}
-  </div>
+  </section>
+  <Fragment slot="footer">
+    <a class="browse" href="/projects/">Browse the full tool shelf</a>
+    <a href="https://github.com/dbtlr">GitHub</a>
+  </Fragment>
 </Base>
+
+<style>
+  .intro { display: grid; grid-template-columns: 55% 45%; align-items: end; background: #e7f2fc; }
+  .intro div { padding: 3.4cqw 0 5.7cqw var(--edge); align-self: center; }
+  .intro img { width: 100%; }
+  .intro p { font-size: 1.08em; }
+  h1, h2 { font: 500 8.25cqw/1.06 Fraunces, Georgia, serif; letter-spacing: -.055em; margin-bottom: 2cqw; }
+  h2 { font-size: clamp(24px, 3.8cqw, 36px); letter-spacing: -.038em; margin-bottom: 1.1cqw; }
+  .featured { padding: 4cqw var(--edge) 1.3cqw; }
+  .featured a { display: grid; grid-template-columns: 10% 16% 1fr 3%; align-items: center; gap: 1.5%; padding: 1.7cqw 0; }
+  .featured a + a { border-top: 1px solid #d7e4f2; }
+  .featured img { width: 116%; max-width: none; margin-inline: -8%; }
+  .featured p { color: #2e4968; }
+  .featured span { justify-self: end; line-height: 1; font-size: 1.65em; }
+  strong, .browse { color: #195ab7; font-weight: 700; }
+  strong { font-size: 1.13em; letter-spacing: -.035em; text-decoration: underline 1px; text-underline-offset: .23em; }
+  a:is(:hover,:active,:focus-visible) strong { text-decoration-thickness: 2px; }
+  @container (max-width: 600px) {
+    .intro { display: block; }
+    .intro div { padding: 5cqw var(--edge) 0; }
+    .intro img { width: 64%; margin: -1cqw 0 0 auto; }
+    .intro p { font-size: 1em; }
+    h1 { font-size: 12.5cqw; margin-bottom: 14px; }
+    .featured { padding-block: 24px 5px; }
+    .featured a { grid-template-columns: 18% 1fr 4%; align-items: start; gap: 5px 4%; padding: 16px 0; }
+    .featured img { grid-row: 1/3; }
+    .featured p { grid-column: 2/4; }
+    .featured span { grid-column: 3; grid-row: 1; }
+  }
+</style>

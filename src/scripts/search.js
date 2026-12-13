@@ -1,156 +1,196 @@
-// dbtlr.com — quick search palette (⌘K / "/")
-// Ported from the design reference; the index is generated at build time
-// (src/pages/search.json.ts) and fetched on first open.
-var ITEMS = [];
-var loaded = false;
+// The static index is shared by every theme and fetched on first use.
+const dialog = document.querySelector('.srch-panel');
+const input = dialog.querySelector('.srch-input');
+const clear = dialog.querySelector('.srch-clear');
+const list = dialog.querySelector('.srch-list');
+const message = dialog.querySelector('.srch-message');
+const more = dialog.querySelector('.srch-more');
+const headings = { post: 'Writing', project: 'Tool shelf', page: 'Pages' };
+let items;
+let loading = false;
+let rows = [];
+let active = -1;
 
-var overlay = null;
-var input = null;
-var list = null;
-var active = 0;
-var results = ITEMS;
-
-async function load() {
-  if (loaded) return;
-  const res = await fetch('/search.json');
-  ITEMS = await res.json();
-  loaded = true;
+function showMessage(title, detail) {
+  const heading = document.createElement('strong');
+  heading.textContent = title;
+  const description = document.createElement('p');
+  description.textContent = detail;
+  message.replaceChildren(heading, description);
+  message.hidden = false;
+  list.hidden = true;
+  input.setAttribute('aria-expanded', 'false');
+  more.hidden = true;
 }
 
-function esc(s) {
-  return s.replace(/[&<>"]/g, function (c) {
-    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-  });
+function highlight(tag, text, query) {
+  const el = document.createElement(tag);
+  const pos = query ? text.toLowerCase().indexOf(query) : -1;
+  if (pos < 0) {
+    el.textContent = text;
+  } else {
+    const mark = document.createElement('mark');
+    mark.textContent = text.slice(pos, pos + query.length);
+    el.append(text.slice(0, pos), mark, text.slice(pos + query.length));
+  }
+  return el;
 }
 
-function highlight(title, q) {
-  if (!q) return esc(title);
-  var i = title.toLowerCase().indexOf(q.toLowerCase());
-  if (i < 0) return esc(title);
-  return esc(title.slice(0, i)) + '<mark>' + esc(title.slice(i, i + q.length)) + '</mark>' + esc(title.slice(i + q.length));
+function select(index) {
+  rows[active]?.setAttribute('aria-selected', 'false');
+  active = index;
+  rows[index].setAttribute('aria-selected', 'true');
+  input.setAttribute('aria-activedescendant', rows[index].id);
 }
 
-function build() {
-  overlay = document.createElement('div');
-  overlay.className = 'srch-overlay';
-  overlay.innerHTML =
-    '<div class="srch-panel" role="dialog" aria-label="Search">' +
-    '<div class="srch-inputrow">' +
-    '<input class="srch-input" type="text" placeholder="Search posts, projects, pages…" spellcheck="false">' +
-    '<span class="srch-esc">esc</span>' +
-    '</div>' +
-    '<div class="srch-list"></div>' +
-    '<div class="srch-foot"><span>↑↓ navigate</span><span>↵ open</span></div>' +
-    '</div>';
-  document.body.appendChild(overlay);
-  input = overlay.querySelector('.srch-input');
-  list = overlay.querySelector('.srch-list');
+function result(item, sub, query, index) {
+  const row = document.createElement('a');
+  row.className = 'srch-row';
+  row.href = item.href;
+  row.id = 'result-' + index;
+  row.tabIndex = -1;
+  row.setAttribute('role', 'option');
+  row.setAttribute('aria-selected', 'false');
+  if (item.icon) {
+    const icon = document.createElement('img');
+    icon.src = item.icon;
+    icon.alt = '';
+    icon.width = 47;
+    icon.height = 38;
+    row.append(icon);
+  }
+  const copy = document.createElement('span');
+  copy.className = 'srch-copy';
+  copy.append(highlight('strong', item.title, query), highlight('small', sub, query));
+  const arrow = document.createElement('span');
+  arrow.className = 'srch-arrow';
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.textContent = '›';
+  row.append(copy, arrow);
+  row.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse' && active !== index) select(index);
+  });
+  return row;
+}
 
-  overlay.addEventListener('mousedown', function (e) {
-    if (e.target === overlay) close();
-  });
-  input.addEventListener('input', function () {
-    filter(input.value.trim());
-  });
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
-    else if (e.key === 'Enter') {
-      e.preventDefault();
-      var row = list.querySelector('[data-i="' + active + '"]');
-      if (row) window.location.href = row.getAttribute('href');
+function updateCue() {
+  // The list's bottom padding can still scroll after the final result is visible.
+  const last = rows.at(-1);
+  more.hidden = !last || last.getBoundingClientRect().bottom <= list.getBoundingClientRect().bottom + 1;
+}
+
+function filter() {
+  clear.hidden = !input.value;
+  if (!items) return;
+  const query = input.value.trim().toLowerCase();
+  list.replaceChildren();
+  input.removeAttribute('aria-activedescendant');
+  active = -1;
+  rows = [];
+  let group;
+  let previous;
+  for (const item of items) {
+    // Keep title + language searches working even when rows use the shorter label.
+    const matches = (sub) => [item.title, sub, item.type].join(' ').toLowerCase().includes(query);
+    const sub = item.short && matches(item.short) ? item.short : item.sub;
+    if (!matches(sub)) continue;
+    if (previous !== item.type) {
+      previous = item.type;
+      group = document.createElement('div');
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', headings[item.type]);
+      const heading = document.createElement('div');
+      heading.className = 'srch-group';
+      heading.setAttribute('aria-hidden', 'true');
+      heading.textContent = headings[item.type];
+      group.append(heading);
+      list.append(group);
     }
-  });
-  filter('');
-}
-
-function filter(q) {
-  results = !q
-    ? ITEMS
-    : ITEMS.filter(function (it) {
-        return (it.title + ' ' + it.sub + ' ' + it.type).toLowerCase().indexOf(q.toLowerCase()) >= 0;
-      });
-  active = 0;
-  render(q);
-}
-
-function render(q) {
-  if (!results.length) {
-    list.innerHTML = '<div class="srch-empty">No matches. Try “retries”, “rust”, or “relaymesh”.</div>';
+    const row = result(item, sub, query, rows.length);
+    group.append(row);
+    rows.push(row);
+  }
+  if (!rows.length) {
+    showMessage('No matches', 'Try “fleet”, “Loom” or “agent”.');
     return;
   }
-  var html = '';
-  var lastType = null;
-  results.forEach(function (it, i) {
-    if (it.type !== lastType) {
-      html += '<div class="srch-group">' + esc(it.type === 'post' ? 'Writing' : it.type === 'project' ? 'Projects' : 'Pages') + '</div>';
-      lastType = it.type;
-    }
-    html +=
-      '<a class="srch-row' + (i === active ? ' on' : '') + '" data-i="' + i + '" href="' + esc(it.href) + '">' +
-      '<span class="srch-title">' + highlight(it.title, q) + '</span>' +
-      '<span class="srch-sub">' + esc(it.sub) + '</span>' +
-      '</a>';
-  });
-  list.innerHTML = html;
-  Array.prototype.forEach.call(list.querySelectorAll('.srch-row'), function (row) {
-    row.addEventListener('mousemove', function () {
-      setActive(parseInt(row.getAttribute('data-i'), 10));
-    });
-  });
+  message.hidden = true;
+  list.hidden = false;
+  input.setAttribute('aria-expanded', 'true');
+  list.scrollTop = 0;
+  select(0);
+  updateCue();
 }
 
-function setActive(i) {
-  active = i;
-  Array.prototype.forEach.call(list.querySelectorAll('.srch-row'), function (row) {
-    row.classList.toggle('on', parseInt(row.getAttribute('data-i'), 10) === i);
-  });
-}
-
-function move(dir) {
-  if (!results.length) return;
-  var next = (active + dir + results.length) % results.length;
-  setActive(next);
-  var row = list.querySelector('[data-i="' + next + '"]');
-  if (row) {
-    var top = row.offsetTop - list.scrollTop;
-    if (top < 0) list.scrollTop = row.offsetTop;
-    else if (top + row.offsetHeight > list.clientHeight) list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight;
+function fitViewport() {
+  if (dialog.open && window.visualViewport) {
+    dialog.style.setProperty('--search-height', window.visualViewport.height + 'px');
   }
 }
 
-function open() {
-  load().then(function () {
-    if (!overlay) build();
-    overlay.classList.add('open');
-    input.value = '';
-    filter('');
-    requestAnimationFrame(function () { input.focus(); });
-  });
+async function openSearch() {
+  if (dialog.open) return;
+  input.value = '';
+  clear.hidden = true;
+  dialog.showModal();
+  fitViewport();
+  input.focus();
+  if (items) return filter();
+  if (loading) return;
+  loading = true;
+  showMessage('Loading search…', '');
+  try {
+    const response = await fetch('/search.json');
+    if (!response.ok) throw new Error('Search index unavailable');
+    items = await response.json();
+  } catch {
+    showMessage('Search couldn’t load', 'Check your connection and reopen search to try again.');
+    return;
+  } finally {
+    loading = false;
+  }
+  if (dialog.open) filter();
 }
 
-function close() {
-  if (overlay) overlay.classList.remove('open');
-}
-
-function isOpen() {
-  return overlay && overlay.classList.contains('open');
-}
-
-document.addEventListener('keydown', function (e) {
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-    e.preventDefault();
-    isOpen() ? close() : open();
-  } else if (e.key === 'Escape' && isOpen()) {
-    close();
-  } else if (e.key === '/' && !isOpen()) {
-    var t = e.target;
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-    e.preventDefault();
-    open();
+input.addEventListener('input', filter);
+input.addEventListener('keydown', (event) => {
+  if (event.isComposing || !rows.length) return;
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    const delta = event.key === 'ArrowDown' ? 1 : -1;
+    select((active + delta + rows.length) % rows.length);
+    if (active === 0) list.scrollTop = 0;
+    else rows[active].scrollIntoView({ block: 'nearest' });
+  } else if (event.key === 'Enter') {
+    event.preventDefault();
+    rows[active].click();
   }
 });
-
-document.addEventListener('click', function (e) {
-  if (e.target.closest('.searchbtn')) open();
+clear.addEventListener('click', () => {
+  input.value = '';
+  filter();
+  input.focus();
+});
+dialog.querySelector('.srch-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (event) => {
+  if (event.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+});
+list.addEventListener('scroll', updateCue);
+new ResizeObserver(updateCue).observe(list);
+window.visualViewport?.addEventListener('resize', fitViewport);
+document.querySelectorAll('.searchbtn').forEach((button) => button.addEventListener('click', openSearch));
+document.addEventListener('keydown', (event) => {
+  if (event.isComposing || event.defaultPrevented) return;
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    if (dialog.open) dialog.close();
+    else openSearch();
+  } else if (event.key === '/' && !dialog.open && !event.target.isContentEditable &&
+             !event.target.matches('input, textarea, select')) {
+    event.preventDefault();
+    openSearch();
+  }
 });
