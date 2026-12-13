@@ -14,6 +14,10 @@ assert.deepEqual(projects.map((item) => item.title),
   ['Heimdall', 'Handspike', 'Odin', 'Mimir', 'Loom', 'Hugi', 'Muninn', 'Norn', 'Skald']);
 assert.deepEqual(projects.map((item) => item.icon), current.map((slug) => `/illustrations/${slug}.svg`),
   'Search should show the same illustrations as the tool shelf');
+for (const project of projects) {
+  assert.ok(project.sub.endsWith(' · ' + project.short),
+    `${project.title} needs its full searchable subtitle and a short display label`);
+}
 assert.ok(search.some((item) => item.type === 'page' && item.href === '/writing/'),
   'Writing must be findable even before the first post');
 const writing = await read('writing/index.html');

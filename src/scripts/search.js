@@ -43,7 +43,7 @@ function select(index) {
   input.setAttribute('aria-activedescendant', rows[index].id);
 }
 
-function result(item, query, index) {
+function result(item, sub, query, index) {
   const row = document.createElement('a');
   row.className = 'srch-row';
   row.href = item.href;
@@ -61,8 +61,6 @@ function result(item, query, index) {
   }
   const copy = document.createElement('span');
   copy.className = 'srch-copy';
-  const showLang = query && item.lang?.toLowerCase().includes(query);
-  const sub = showLang ? item.lang + ' · ' + item.sub : item.sub;
   copy.append(highlight('strong', item.title, query), highlight('small', sub, query));
   const arrow = document.createElement('span');
   arrow.className = 'srch-arrow';
@@ -92,8 +90,10 @@ function filter() {
   let group;
   let previous;
   for (const item of items) {
-    const text = [item.title, item.sub, item.lang, item.type].join(' ').toLowerCase();
-    if (!text.includes(query)) continue;
+    // Keep title + language searches working even when rows use the shorter label.
+    const matches = (sub) => [item.title, sub, item.type].join(' ').toLowerCase().includes(query);
+    const sub = item.short && matches(item.short) ? item.short : item.sub;
+    if (!matches(sub)) continue;
     if (previous !== item.type) {
       previous = item.type;
       group = document.createElement('div');
@@ -106,7 +106,7 @@ function filter() {
       group.append(heading);
       list.append(group);
     }
-    const row = result(item, query, rows.length);
+    const row = result(item, sub, query, rows.length);
     group.append(row);
     rows.push(row);
   }
