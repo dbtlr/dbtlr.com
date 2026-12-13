@@ -41,13 +41,17 @@ function storyLinks(html) {
   return [...html.matchAll(/<a\b[^>]*\bhref="(\/projects\/[^/"]+\/)"/g)].map((match) => match[1]);
 }
 
+function squareSize(tag) {
+  const width = Number(tag.match(/\swidth="(\d+)"/)?.[1]);
+  const height = Number(tag.match(/\sheight="(\d+)"/)?.[1]);
+  return width > 0 && width === height ? width : undefined;
+}
+
 function checkIllustration(html, slug) {
   const image = html.match(/<img\b[^>]*>/g)?.find(tag => tag.includes(`src="/illustrations/${slug}.svg"`));
   assert.ok(image, `Missing illustration for ${slug}`);
   assert.match(image, /\balt=""/);
-  const width = image.match(/\bwidth="(\d+)"/)?.[1];
-  assert.ok(Number(width) > 0 && image.includes(`height="${width}"`),
-    `${slug} must reserve a square before the image loads`);
+  assert.ok(squareSize(image), `${slug} must reserve a square before the image loads`);
 }
 
 async function checkIconMasters(slug) {
@@ -57,7 +61,7 @@ async function checkIconMasters(slug) {
   for (const size of [16, 32]) {
     const tile = await svg(`favicon-${size}.svg`);
     assert.match(tile, /viewBox="0 0 16 16"/, `${slug} favicon grid`);
-    assert.ok(tile.includes(`width="${size}"`) && tile.includes(`height="${size}"`),
+    assert.equal(squareSize(tile), size,
       `${slug} favicon must display at ${size}px without resizing`);
   }
 }
