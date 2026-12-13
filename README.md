@@ -148,7 +148,7 @@ src/
   pages/                routes — home, about, projects, writing, feed.xml, search.json, 404
   layouts/Base.astro    shared page shell
   lib/                  project ordering, preview data, terminal captures and writing helpers
-  components/           writing, previews, terminal output, images and Hugi timings
+  components/           search, writing, previews, terminal output, images and Hugi timings
   content/              Markdown content collections (projects/ populated; writing/ pending)
   content.config.ts     collection schemas (zod) — writing + projects
   scripts/              vanilla JS — search.js (⌘K palette), copy.js (code copy)

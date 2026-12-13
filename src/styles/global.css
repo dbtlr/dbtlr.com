@@ -143,6 +143,6 @@
   .code-copy:focus-visible { outline: 2px solid #ffb593; outline-offset: 2px; }
   .code pre { margin: 0; padding: 20px 18px; overflow-x: auto; font: inherit; tab-size: 2; }
   .code pre:focus-visible { outline: 2px solid #ffb593; outline-offset: -2px; }
-  /* Short shell examples wrap at spaces on narrow screens. */
+  /* Keep shell whitespace and allow long arguments to wrap. */
   .code[data-wrap] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }

@@ -74,7 +74,7 @@ const LANG_LABELS = {
   txt: '',
 };
 
-// Short shell examples wrap at spaces on phones instead of scrolling sideways.
+// Shell examples wrap instead of scrolling sideways.
 const WRAPPED_LANGS = new Set(['sh', 'bash', 'shell', 'zsh', 'console']);
 
 // Wraps every fenced code block in the article chrome:
