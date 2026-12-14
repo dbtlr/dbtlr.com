@@ -2,7 +2,7 @@ import { recordings, type Recording } from './recordings';
 
 type Step = { label: string; note: string } & (
   | { rows: [string, string][] }
-  | { image: string; width: number; height: number; alt: string; crop?: boolean }
+  | { image: string; width: number; height: number; alt: string; crop?: boolean; paired?: boolean }
   | { chart: 'hugi' }
 );
 
@@ -15,28 +15,27 @@ export interface Preview {
 
 export const previews: Record<string, Preview | undefined> = {
   heimdall: {
-    label: 'Why was the build slow?',
+    label: 'Another full disk?',
     steps: [
       {
-        label: 'History',
-        rows: [
-          ['10:02 · Build starts', 'Build-01 is using 18% of its CPU.'],
-          ['10:04 · CPU reaches 97%', 'The compiler holds 8 GB of memory. Two Aurora sessions are running.'],
-          ['10:12 · Build finishes', 'CPU usage drops to 12%.'],
-        ],
-        note: 'The overlap tells me which sessions to investigate. It doesn’t prove what slowed the build.',
-      },
-      {
         label: 'Machines',
-        image: 'heimdall-machines', width: 1040, height: 400,
-        alt: 'Build-01 has an alert at 96% disk usage. Studio is healthy at 51%.',
-        note: 'The build machine is almost out of space. Both machines have all their services up.',
+        image: 'heimdall-machines', width: 1040, height: 400, paired: true,
+        alt: 'The disk on build-01 is 96% full. The disk on studio is 51% full.',
+        note: 'All six services on build-01 are up. The disk is 96% full. This is when I want to hear about it.',
       },
       {
-        label: 'Agent spend',
+        label: 'Fleet check',
+        rows: [
+          ['I ask my fleet agent', 'Which machines need attention?'],
+          ['My agent checks Heimdall', 'There’s a low disk warning on build-01. No active alerts on studio.'],
+        ],
+        note: 'The agent can check both machines before logging in to either one.',
+      },
+      {
+        label: 'Agent runs',
         image: 'heimdall-spend', width: 1040, height: 552,
-        alt: 'Heimdall shows $20.55 today and active sessions on Aurora and Beacon.',
-        note: 'Today’s estimated spend is above the usual $15. Two sessions are still running.',
+        alt: 'Heimdall shows an estimated $20.55 today and active sessions on Aurora and Beacon.',
+        note: 'Today’s estimate is $20.55 at API list prices. I can open a session to see which models did the work.',
       },
     ],
   },

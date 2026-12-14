@@ -131,7 +131,7 @@ for (const [index, slug] of current.entries()) {
 }
 assert.match(await read('projects/mimir/index.html'), /progressive disclosure/i);
 const steps = {
-  heimdall: ['History', 'Machines', 'Agent spend'],
+  heimdall: ['Machines', 'Fleet check', 'Agent runs'],
   handspike: ['Plan', 'Apply', 'Verify'],
   odin: ['Two projects', 'On my phone', 'Planned'],
   mimir: ['Project', 'Task', 'Evidence', 'Decision'],
