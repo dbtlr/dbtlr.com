@@ -1,22 +1,24 @@
 ---
 name: Norn
 icon: /illustrations/norn.svg
-blurb: "Query and check Markdown notes against rules you define."
+blurb: "Search, edit and repair a folder of Markdown notes from the terminal or with an agent."
 description: |
-  It sounds like a simple question. In a folder of Markdown files, the answer depends on which notes are articles, what counts as a draft and whether every file follows those rules.
+  I keep articles and memos in one folder. Nine notes say “draft.” Three of them are memos.
 
-  Norn lets me define the shape of my notes and query the collection from the command line. An agent can ask for a count by status without opening every file in the project.
+  Norn lets me search Markdown from the terminal. I ask for articles only and get six drafts plus one article with no status.
 short: Markdown vaults
 lang: Rust
 status: early
 order: 8
-tagline: "How many drafts do I have?"
+tagline: "The draft I almost missed"
 links:
   github: https://github.com/dbtlr/norn-next
 facts: []
-demo: "Recorded from Norn using a temporary vault of 25 fictional notes"
+demo: "Example from Norn’s README with 25 fictional notes"
 ---
 
-## A missing field is an answer too
+## Should *Night trains* be the seventh?
 
-The new version of Norn groups articles with a missing status separately. I can spot a gap in the data before I trust the count. This rewrite is still in development.
+In this folder, I treat an article as a draft until I mark it published. I can give Norn that rule, preview the change to *Night trains* and approve it. Now I get seven drafts and twelve published articles.
+
+With [Modgud](/projects/modgud/), I can ask Norn for the count from the Claude app on my phone.

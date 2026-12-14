@@ -1,20 +1,22 @@
 ---
 name: Handspike
 icon: /illustrations/handspike.svg
-blurb: "My agents use Handspike to build and update the fleet. Every change starts with a plan and leaves an audit trail."
+blurb: "Handspike plans a change for each machine and records which operations succeeded."
 description: |
-  I can ask an agent to set up a new machine or update a setting across the fleet. Either way, I want to know exactly what it’s going to change.
+  I want the same shell settings on three laptops. One already has the right file. Another needs an update. The third is asleep.
 
-  My agents use Handspike to build and manage my fleet. Handspike turns each request into a deterministic plan. The same request against the same machine state produces the same steps. It records the outcome of each one, so I can audit what happened later.
+  Handspike compares my configuration with each machine’s last report. The first needs no work. On the second, I can review the one proposed write to ~/.zshrc before I approve it.
 short: Fleet configuration
 lang: TypeScript
 status: early
 order: 2
-tagline: "One request, a plan for each machine"
+tagline: "One file, three laptops"
 facts: []
 demo: "Handspike CLI with a local test hub and a simulated agent"
 ---
 
-## Keeping the fleet in sync
+## When the third laptop wakes up
 
-An offline laptop can catch up when it checks back in. If someone edits a managed file by hand, Handspike can flag the difference. That gives my agents a way to keep machines up to date without guessing what the last agent did.
+If I try to apply the change while the laptop is offline, the hub marks it as behind. When the laptop checks in, the hub can make a fresh plan from its new report. I can check the run record to see what actually changed.
+
+I’m still testing Handspike on disposable virtual machines. [Heimdall](/projects/heimdall/) is where I check how the fleet is running.

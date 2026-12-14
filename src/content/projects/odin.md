@@ -1,22 +1,22 @@
 ---
 name: Odin
 icon: /illustrations/odin.svg
-blurb: "I’m building Odin as my chief of staff. It’ll help me plan across Mimir boards and field fleet requests from other agents."
+blurb: "I can start a conversation with Odin on my laptop, let it work and pick up the reply on my phone."
 description: |
-  A coding agent has a change ready to deploy. It knows the code. It needs to know what’s running, whether the service is healthy and who else is working on it.
+  One project is ready for release. Another has a failing test. I attach both project summaries and a build log to one conversation in Odin and ask where to start.
 
-  Odin is my new self-hosted agent harness. I’m building its first agent to be my chief of staff. It’ll help me plan across projects in Mimir and give other agents someone to call about the fleet.
+  Odin is a self-hosted chat app. I work with one agent across separate threads. While it reads the log, I can start a second thread for release notes. With Odin running on another machine, both keep going when I close my laptop.
 short: Agent harness
 lang: TypeScript
 status: early
 order: 3
-tagline: "Who do my agents ask?"
+tagline: "Two projects, one snag"
 links:
   github: https://github.com/dbtlr/odin
 facts: []
-demo: "Illustrative conversations for a planned workflow"
+demo: "Illustrative conversation with attached reports. Automatic follow-up is planned."
 ---
 
-## When Heimdall raises an alert
+## Who spots the connection next time?
 
-I want Odin to respond to Heimdall’s alerts in real time. If a service goes down during a rollout, Odin should check what changed, notify the agent handling the deploy and bring me any decision that needs my approval.
+Today I bring the reports together myself. I’m building toward a chief of staff that can match blocked work in [Mimir](/projects/mimir/) to an alert from [Heimdall](/projects/heimdall/), ask me for approval and follow up with both agents when the runner recovers.

@@ -1,4 +1,6 @@
 ---
+import '@fontsource/fraunces/latin-500-italic.css';
+import '@fontsource/dm-sans/latin-400-italic.css';
 import { getCollection, render } from 'astro:content';
 import ProjectPreview from '../../components/ProjectPreview.astro';
 import { previews } from '../../lib/previews';
@@ -19,16 +21,49 @@ export async function getStaticPaths() {
 
 const { project, next } = Astro.props;
 const preview = previews[project.id];
+const shareImage = new URL(`/share/${project.id}.png`, Astro.site).href;
 const { Content } = await render(project);
 const { name, icon, blurb, tagline, description, demo, facts, links } = project.data;
+// Some illustrations use a shorter question or caption on the sharing image.
+const cardCaptions: Record<string, string> = {
+  heimdall: 'Why was the build slow?',
+  odin: 'One agent, many threads',
+  loomcli: 'Build CLIs for people and agents',
+  norn: 'Six drafts or seven?',
+  modgud: 'Ask Norn from Claude',
+};
+const imageAlt = `${name} — ${cardCaptions[project.id] ?? tagline}`;
 ---
 <Base title={`${name} | Drew Butler`} description={blurb} current="projects" theme="story">
+  <Fragment slot="head">
+    {next && (
+      <>
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+        <meta property="og:title" content={`${name} — ${tagline}`} />
+        <meta property="og:description" content={blurb} />
+        <meta property="og:image" content={shareImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={shareImage} />
+        <meta name="twitter:image:alt" content={imageAlt} />
+      </>
+    )}
+  </Fragment>
   {next ? (
     <article>
-      <section class:list={["feature", { wide: preview?.wide }]}>
-        <div class="intro">
+      <div class="scene">
+        <img class="landscape" src={`/scenes/${project.id}.svg`} alt="" width="680" height="310" />
+        <div class="heading">
           <div class="project-name"><img src={icon} width="160" height="160" alt="" />{name}</div>
           <h1>{tagline}</h1>
+        </div>
+      </div>
+      <section class:list={["feature", { wide: preview?.wide }]}>
+        <div class="intro">
+          {preview && <h2>{preview.label}</h2>}
           <div class="prose">{description.trim().split(/\n\n+/).map((paragraph) => <p>{paragraph}</p>)}</div>
         </div>
         {preview ? (
@@ -49,7 +84,7 @@ const { name, icon, blurb, tagline, description, demo, facts, links } = project.
       </section>
       <section class="closing">
         <Content />
-        {links?.github && <a href={links.github}>{name} on GitHub</a>}
+        {links?.github && <a class="github" href={links.github}>{name} on GitHub</a>}
       </section>
     </article>
   ) : (
@@ -57,7 +92,7 @@ const { name, icon, blurb, tagline, description, demo, facts, links } = project.
       <div class="project-name">Retired</div>
       <h1>{name}</h1>
       <Content />
-      {links?.github && <a href={links.github}>{name} on GitHub</a>}
+      {links?.github && <a class="github" href={links.github}>{name} on GitHub</a>}
     </article>
   )}
   <Fragment slot="footer">
@@ -68,7 +103,15 @@ const { name, icon, blurb, tagline, description, demo, facts, links } = project.
 
 <style>
   article { margin: 1.7cqw var(--edge) 0; }
-  .feature { margin-bottom: 5cqw; }
+  .scene {
+    position: relative;
+    margin-inline: calc(-1 * var(--edge));
+    min-height: 45.6cqw;
+    overflow: hidden;
+  }
+  .landscape { position: absolute; width: 100%; bottom: 0; }
+  .heading { position: relative; padding: .5cqw var(--edge) 12cqw; }
+  .feature { margin-block: 1.5cqw 5cqw; }
   .feature:not(.wide), .wide .intro {
     display: grid;
     grid-template-columns: 42% 53%;
@@ -76,20 +119,17 @@ const { name, icon, blurb, tagline, description, demo, facts, links } = project.
     align-items: start;
   }
   .wide .intro { margin-bottom: 2cqw; }
-  .wide .project-name { grid-column: 1 / -1; }
-  .wide .prose { margin-top: 1.3cqw; }
-  .feature:not(.wide) > :global(figure) { margin-top: 6cqw; }
   .project-name {
     display: flex;
     align-items: center;
     gap: .5em;
     color: #ffae88;
-    font-size: 1.15em;
+    font-size: clamp(16px, 2.4cqw, 24px);
     font-weight: 700;
     letter-spacing: -.025em;
   }
-  .project-name img { width: 3.6em; margin-left: -.34em; }
-  h1 { font: 700 7cqw/.96 'Barlow Condensed', sans-serif; letter-spacing: -.026em; margin: 1.3cqw 0 2.5cqw; text-wrap: balance; }
+  .project-name img { width: 3.1em; margin-left: -.34em; }
+  h1 { font: 700 7.95cqw/.92 'Barlow Condensed', sans-serif; letter-spacing: -.026em; margin-top: .4cqw; max-width: 49cqw; text-wrap: balance; }
   .prose p, .closing :global(p), .archive :global(p) { color: #ede5f6; max-width: 66ch; }
   .prose p + p, .closing :global(p + p), .archive :global(p + p) { margin-top: 1em; }
   figure { color: #e7dcf8; min-width: 0; }
@@ -100,9 +140,14 @@ const { name, icon, blurb, tagline, description, demo, facts, links } = project.
   dd { margin-top: .2em; font-size: 1.12em; font-weight: 700; color: #fff6e9; letter-spacing: -.02em; overflow-wrap: anywhere; }
   code { font: 500 .95em/1.45 var(--font-mono); font-variant-ligatures: none; }
   .closing { padding-block: max(24px, 3.5cqw); border-top: 1px solid #584a65; }
-  .closing :global(h2) { font: 500 clamp(24px, 3.7cqw, 38px)/1.15 Fraunces, Georgia, serif; letter-spacing: -.04em; margin-bottom: .5em; }
+  .intro h2, .closing :global(h2) { font: 500 clamp(24px, 3.7cqw, 38px)/1.15 Fraunces, Georgia, serif; letter-spacing: -.03em; margin-bottom: .5em; text-wrap: balance; }
   .archive { padding-block: 4cqw; }
-  .closing a, .archive a {
+  .closing :global(p) { max-width: 45ch; }
+  .closing :global(p:last-of-type) { text-wrap: balance; }
+  .closing :global(h2 em) { padding-right: .08em; }
+  .closing :global(p a) { color: #a7ead6; text-decoration: underline; text-underline-offset: .2em; }
+  .closing :global(p a:hover) { text-decoration-thickness: 2px; }
+  .github {
     display: inline-flex;
     align-items: center;
     margin-top: 1em;
@@ -113,13 +158,17 @@ const { name, icon, blurb, tagline, description, demo, facts, links } = project.
     padding: .6em 1.2em;
     font-weight: 700;
   }
-  article a:hover { text-decoration: underline; }
-  article a:focus-visible { outline-color: #ffab88; }
+  article :global(a:hover) { text-decoration: underline; }
+  article :global(a:focus-visible) { outline-color: #ffab88; }
   @container (max-width: 650px) {
     .feature:not(.wide), .wide .intro { display: block; }
     .feature { margin-block: 10px 28px; }
-    .feature:not(.wide) > :global(figure), .wide > :global(figure) { margin-top: 12px; }
+    .feature:not(.wide) > :global(figure), .wide > :global(figure) { margin-top: 1.4em; }
     figure { margin: 28px auto 0; max-width: 460px; }
-    h1 { font-size: clamp(36px, 11cqw, 56px); margin: 8px 0 14px; }
+    .scene { min-height: 66cqw; }
+    .landscape { width: 112%; max-width: none; right: 0; }
+    .heading { padding-bottom: 22cqw; }
+    h1 { font-size: 9.5cqw; max-width: 56cqw; }
+    .project-name img { width: 2.6em; }
   }
 </style>

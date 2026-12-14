@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" stroke-linecap="round" stroke-linejoin="round">
+<!-- Adapted from the Heimdall README illustration. -->
+<defs>
+  <linearGradient id="fade" x2="0" y2="1">
+    <stop stop-color="#251d32"/>
+    <stop offset=".1" stop-color="#251d32" stop-opacity="0"/>
+    <stop offset=".78" stop-color="#251d32" stop-opacity="0"/>
+    <stop offset="1" stop-color="#251d32"/>
+  </linearGradient>
+</defs>
+<g transform="translate(-269 0) scale(.875 .94)">
+  <!-- Sky and water -->
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#251d32"/>
+      <stop offset=".57" stop-color="#49335a"/>
+      <stop offset="1" stop-color="#f67d5b"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#2f939a"/>
+      <stop offset="1" stop-color="#153848"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#62ffe2" stop-opacity="0"/>
+      <stop offset="1" stop-color="#62ffe2" stop-opacity=".63"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1200V320H0Z"/>
+  <path fill="url(#light)" d="M801 0H1140C1001 4 919 96 778 62Q845 63 922 0Z"/>
+  <path fill="url(#light)" d="M705 0H1200V56C1110 120 1011 50 824 124C964 54 1042 91 1114 0Z"/>
+  <circle cx="1132" cy="82" r="1.6" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="1136" cy="44" r="1.6" fill="#faf7e9" opacity="0.9"/>
+  <circle cx="323" cy="18" r="1" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="1004" cy="158" r="1" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="383" cy="45" r="1.6" fill="#faf7e9" opacity="0.7"/>
+  <circle cx="1091" cy="63" r="1" fill="#faf7e9" opacity="0.7"/>
+  <circle cx="885" cy="11" r="1" fill="#faf7e9" opacity="0.9"/>
+  <circle cx="848" cy="102" r="2" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="1134" cy="57" r="1.6" fill="#faf7e9" opacity="0.9"/>
+  <circle cx="985" cy="180" r="1.6" fill="#faf7e9" opacity="0.7"/>
+  <circle cx="709" cy="55" r="1.6" fill="#faf7e9" opacity="0.7"/>
+  <circle cx="832" cy="154" r="1" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="919" cy="87" r="1" fill="#faf7e9" opacity="0.9"/>
+  <circle cx="1112" cy="170" r="1.6" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="361" cy="22" r="2" fill="#faf7e9" opacity="0.9"/>
+  <circle cx="552" cy="14" r="1.6" fill="#faf7e9" opacity="0.9"/>
+  <circle cx="80" cy="42" r="2" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="777" cy="78" r="1.6" fill="#faf7e9" opacity="0.7"/>
+  <circle cx="860" cy="51" r="1.6" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="405" cy="38" r="1.6" fill="#faf7e9" opacity="0.7"/>
+  <circle cx="1139" cy="182" r="2" fill="#faf7e9" opacity="0.9"/>
+  <circle cx="706" cy="138" r="2" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="1093" cy="55" r="1.6" fill="#faf7e9" opacity="0.7"/>
+  <circle cx="1115" cy="159" r="1.6" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="1115" cy="135" r="1.6" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="1075" cy="136" r="1.6" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="1054" cy="34" r="1.6" fill="#faf7e9" opacity="0.9"/>
+  <circle cx="130" cy="47" r="1.6" fill="#faf7e9" opacity="0.7"/>
+  <circle cx="1105" cy="16" r="1.6" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="298" cy="31" r="1.6" fill="#faf7e9" opacity="0.4"/>
+  <circle cx="819" cy="132" r="2" fill="#faf7e9" opacity="0.9"/>
+  <circle cx="929" cy="156" r="1" fill="#faf7e9" opacity="0.7"/>
+  <circle cx="1073" cy="174" r="1.6" fill="#faf7e9" opacity="0.7"/>
+  <circle cx="403" cy="28" r="1" fill="#faf7e9" opacity="0.7"/>
+  <circle cx="1183" cy="39" r="1.6" fill="#faf7e9" opacity="0.9"/>
+  <path fill="#ffbd46" transform="translate(89 54) scale(0.5)" d="M0-20L4-4 16 0 4 4 0 20-4 4-16 0-4-4Z"/>
+  <path fill="#faf7e9" transform="translate(1103 83) scale(0.4)" d="M0-20L4-4 16 0 4 4 0 20-4 4-16 0-4-4Z"/>
+  <path fill="#ffbd46" transform="translate(773 52) scale(0.3)" d="M0-20L4-4 16 0 4 4 0 20-4 4-16 0-4-4Z"/>
+  <!-- Mountain ridges and shoreline -->
+  <path fill="#9d5876" d="M0 180L162 221 315 200 429 222 512 197 570 215 734 154 755 162 780 150 890 225 1070 197 1159 117 1200 146V279H0Z"/>
+  <path fill="#ffb47c" d="M605 200L734 154 755 162 780 150 830 184 775 162 750 174 728 165 708 181 714 168ZM1081 187L1159 117 1200 146 1159 130 1151 154 1145 143Z"/>
+  <path fill="#49385b" d="M0 198L116 219 269 213 385 238 518 208 608 225 712 177 791 217 1057 239 1121 192 1200 147V271H0Z"/>
+  <path fill="#235465" d="M0 226L90 211 228 240 430 241 568 224 632 239 768 194 855 250 1032 235 1200 175V275H0Z"/>
+  <path fill="url(#sea)" d="M0 252H1200V320H0Z"/>
+  <path fill="#193043" d="M0 237L148 233 292 252 458 249 613 269 576 289 132 320H0ZM1200 198L1095 217 1023 255 1102 265 1096 278 1200 291Z"/>
+  <path fill="#163546" d="M637 237L786 202 814 190H854V251H743L708 244ZM1006 191H1054L1120 216V248H1006Z"/>
+  <!-- Bridge and star from the Heimdall app icon on dbtlr.com -->
+  <path fill="#67decb" d="M810 134L850 108V152H810ZM1010 108L1050 134V152H1010Z"/>
+  <path fill="#102937" d="M810 161H850V187Q878 164 913 161V189Q852 199 852 252H810ZM1050 161H1010V187Q982 164 947 161V189Q1008 199 1008 252H1050Z"/>
+  <path fill="#58cdbb" d="M869 252Q875 198 930 198Q985 198 991 252H967Q965 216 930 216Q895 216 893 252Z"/>
+  <path fill="#ffc36b" d="M810 161H850V166H810ZM1010 161H1050V166H1010ZM869 252Q875 198 930 198Q985 198 991 252Q980 204 930 204Q880 204 869 252Z"/>
+  <path fill="#ff7658" d="M930 63L941 120 975 126 941 134 930 178 919 134 885 126 919 120Z"/>
+  <path fill="#ffe9ac" transform="translate(930 127) scale(1.15)" d="M0-20L4-4 16 0 4 4 0 20-4 4-16 0-4-4Z"/>
+  <!-- Reflections -->
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#8aede0" stroke-width="3" d="M737 257h75m-152 19h90m70 7h50m120-21h44m-49 36h100M559 305h129m-263-39h64m580 13h38"/>
+    <path stroke="#ffb774" stroke-width="4" d="M892 254h76m-59 8h46m-55 10h37m-14 9h35m-60 13h34m-5 10h18"/>
+    <path stroke="#23485a" stroke-width="5" d="M640 268h60m-121 21h207m49 6h37m-97 16h99m120-35h72m-16 13h57m-365-26h117"/>
+  </g>
+  <!-- Pines -->
+  <path fill="#102333" d="M0 218L95 267 221 281 251 297 409 320H0ZM1200 255L1165 269 1124 278 1096 298 1017 320H1200Z"/>
+  <path transform="translate(8 250) scale(1.05)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(45 262) scale(0.84)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(66 275) scale(0.50)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(107 286) scale(0.66)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(132 288) scale(0.48)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(155 286) scale(0.33)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(213 297) scale(0.34)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(228 303) scale(0.57)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(270 307) scale(0.28)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(1187 277) scale(1.62)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(1147 286) scale(0.95)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(1124 294) scale(0.70)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(1100 309) scale(0.84)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(1068 317) scale(0.50)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+  <path transform="translate(1050 320) scale(0.27)" fill="#102333" d="M0-100L-13-63-7-66-21-38-12-41-27-11-4-14-4 0H4V-14L27-11 12-41 21-38 7-66 13-63Z"/>
+</g>
+<path fill="url(#fade)" d="M0 0h680v310H0z"/>
+</svg>

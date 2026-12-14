@@ -47,14 +47,30 @@ by URL without listing it. Keep links to private repositories out of the content
 
 Use `blurb` for the shelf, `short` for search and `tagline` for the story heading.
 Separate paragraphs in `description` with blank lines. The Markdown body closes
-the story. Illustrations live under `public/illustrations/`.
+the story. Link to related stories in the body and keep the GitHub button
+for the repository. Illustrations live under `public/illustrations/`.
+
+Each current story has a decorative `public/scenes/<slug>.svg` with a
+680 × 310 viewBox. Leave room for the name, square illustration and two
+lines of live headline text at the upper left. On phones the scene anchors
+at the bottom right and the left edge crops. Check the skyline against the
+headline at both widths. The bridge adapts [Heimdall’s README artwork](https://github.com/dbtlr/heimdall/blob/7e7ecff/docs/heimdall.svg).
+
+Export the scene, square illustration, tool name, caption and dbtlr.com
+as a 1200 × 630 PNG in `public/share/<slug>.png`. The social metadata uses
+the configured site origin. Keep the caption in `cardCaptions` in
+`src/pages/projects/[slug].astro` when the image wording differs from
+the story heading. Check the PNG at thumbnail size before committing.
 
 The [icon guide](DESIGN.md) pairs each shelf illustration with the app mark
 and favicons in `icons/<slug>/`. Keep app masters outside `public/`. The site
 uses the Brooklyn water tower as its favicon on every page.
 
 The examples in `src/lib/previews.ts` use local screenshots, recorded terminal
-output, short exchanges and Hugi’s timing chart. The chart and its text table
+output, short exchanges and Hugi’s timing chart. The preview label is also the
+opening question. Mimir’s decision image comes from the
+[demo console](https://github.com/dbtlr/mimir/blob/8aa30ba/docs/assets/console-handoff.png).
+The Norn and Loom examples follow their apps’ READMEs. The chart and its text table
 share one set of measurements. All steps are readable without JavaScript.
 Use `demo` to credit the source or label simulated data. For a simple story
 without a custom preview, `demo` captions the `facts` rows and `mono` marks
@@ -141,7 +157,7 @@ pnpm check && pnpm build && pnpm check:projects
 The project check inspects the icon masters, built pages and search. It verifies
 the current roster, square illustrations, favicon sizes, illustrated search
 entries, Writing links and empty state, 404 recovery links,
-selected examples, local media, About links, Hugi timings, story navigation and
+related stories, sharing images, selected examples, local media, About links, Hugi timings, story navigation and
 the legacy Saga and Artifacts URLs.
 
 ## Project structure

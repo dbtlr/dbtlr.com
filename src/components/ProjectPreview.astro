@@ -21,7 +21,7 @@ const panelId = (index: number) => `${id}-example-${index}`;
   </div>
   {preview.steps.map((step, i) => (
     <section data-panel id={panelId(i)} aria-label={step.label}>
-      <h2>{step.label}</h2>
+      <h3>{step.label}</h3>
       {'command' in step ? <Terminal recording={step} /> :
        'image' in step ? <PreviewImage {...step} id={`${panelId(i)}-image`} /> :
        'rows' in step ? <dl>
@@ -63,20 +63,20 @@ const panelId = (index: number) => `${id}-example-${index}`;
     gap: 0 clamp(14px, 2.1cqw, 24px);
     border-bottom: 1px solid #574861;
   }
-  button, h2 { font-weight: 700; font-size: clamp(14px, 1.85cqw, 17px); }
+  button, h3 { font-weight: 700; font-size: clamp(14px, 1.85cqw, 17px); }
   button {
     min-width: 44px;
     min-height: 44px;
     border-bottom: 3px solid transparent;
     color: #cbbddc;
+    text-align: center;
     cursor: pointer;
-    text-align: left;
   }
-  button[aria-pressed="true"], button:hover, h2 { color: #ffb593; }
+  button[aria-pressed="true"], button:hover, h3 { color: #ffb593; }
   button[aria-pressed="true"] { border-color: currentColor; }
-  .controls:not([hidden]) ~ section h2 { display: none; }
+  .controls:not([hidden]) ~ section h3 { display: none; }
   .controls[hidden] ~ section { margin-top: 1.2em; }
-  .controls[hidden] ~ section h2 { margin-bottom: .6em; }
+  .controls[hidden] ~ section h3 { margin-bottom: .6em; }
   section:not(:has([data-image])) { padding-top: 14px; }
   dl > div + div { margin-top: .7em; padding-top: .7em; border-top: 1px solid #594d69; }
   dt { color: #a7ead6; font-size: max(14px, .93em); }
