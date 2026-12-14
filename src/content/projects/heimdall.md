@@ -8,7 +8,7 @@ description: |
   Every so often I get a message on my phone telling me one of my development servers is out of disk space. I usually have a pretty good idea what I’m going to find.
 
   Worktrees. Lots of them.
-short: Fleet health and agent activity
+short: Fleet health monitoring and agent activity
 lang: TypeScript
 status: active
 order: 1
