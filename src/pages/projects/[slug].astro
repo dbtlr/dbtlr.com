@@ -150,7 +150,7 @@ const imageAlt = `${name} — ${cardCaptions[project.id] ?? tagline}`;
   dd { margin-top: .2em; font-size: 1.12em; font-weight: 700; color: #fff6e9; letter-spacing: -.02em; overflow-wrap: anywhere; }
   code { font: 500 .95em/1.45 var(--font-mono); font-variant-ligatures: none; }
   .closing { padding-block: max(24px, 3.5cqw); border-top: 1px solid #584a65; }
-  .intro h2, .closing > :global(h2) { font: 500 clamp(24px, 3.7cqw, 38px)/1.15 Fraunces, Georgia, serif; letter-spacing: -.03em; margin-bottom: .5em; text-wrap: balance; }
+  .intro h2, .closing :global(h2) { font: 500 clamp(24px, 3.7cqw, 38px)/1.15 Fraunces, Georgia, serif; letter-spacing: -.03em; margin-bottom: .5em; text-wrap: balance; }
   .essay .closing {
     max-width: 36em;
     margin-inline: auto;
@@ -160,7 +160,7 @@ const imageAlt = `${name} — ${cardCaptions[project.id] ?? tagline}`;
     line-height: 1.55;
   }
   .essay .closing :global(p) { max-width: none; }
-  .essay .closing > :global(h2) {
+  .essay .closing :global(h2) {
     margin-top: 48px;
     padding-top: 24px;
     border-top: 1px solid #635773;
@@ -182,7 +182,7 @@ const imageAlt = `${name} — ${cardCaptions[project.id] ?? tagline}`;
   }
   @container (max-width: 520px) {
     .essay .closing { padding-block: 16px 40px; }
-    .essay .closing > :global(h2) { margin-top: 40px; }
+    .essay .closing :global(h2) { margin-top: 40px; }
     .essay :global(blockquote) { margin-block: 28px; }
   }
   .archive { padding-block: 4cqw; }

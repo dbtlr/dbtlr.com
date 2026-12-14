@@ -14,7 +14,7 @@ const views: Preview = {
       label: 'Table',
       command: 'mimir list',
       output: [
-        ['muted', '3 tasks'], '\n\n',
+        '3 tasks\n\n',
         ['bold', 'AUR-25'], '  ', ['ansi6', '▶ in_progress'], '  AUR-24\n',
         ['bold', 'AUR-26'], '  ', ['ansi1', '■ blocked'], '      AUR-24\n',
         ['bold', 'AUR-27'], '  ', ['ansi2', '● ready'], '        AUR-24',
@@ -26,10 +26,8 @@ const views: Preview = {
       command: 'mimir get AUR-25',
       output: [
         ['bold', 'AUR-25'],
-        ['muted', '\n  type    '], 'task',
-        ['muted', '\n  status  '], ['ansi6', '▶ in_progress'],
-        ['muted', '\n  title   '], 'Fix crash on cold start',
-        ['muted', '\n  parent  '], 'AUR-24',
+        '\n  type         task\n  status       ', ['ansi6', '▶ in_progress'],
+        '\n  title        Fix crash on cold start\n  parent       AUR-24',
       ],
       note: 'When I open one task, I’m back to the record layout I used for notes in Norn.',
     },
@@ -43,9 +41,9 @@ const views: Preview = {
 };
 ---
 
-<figure class="guide">
+<figure class="guide" aria-labelledby="color-question">
   <div class="question">
-    <h2>What if I turn color off?</h2>
+    <span id="color-question">What if I turn color off?</span>
     <label><input type="checkbox" role="switch" checked />Color</label>
   </div>
   <Terminal recording={{ output: [
@@ -72,12 +70,9 @@ const views: Preview = {
   figcaption { font-size: .83em; color: #c2b4d2; }
   .views :global(figcaption), figcaption { text-wrap: balance; }
   .question { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-  .question h2 {
+  .question span {
     font: 500 clamp(19px, 2.6cqw, 22px)/1.2 Fraunces, Georgia, serif;
     letter-spacing: -.03em;
-    margin: 0;
-    padding: 0;
-    border: 0;
   }
   label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-size: 14px; font-weight: 700; }
   input {
