@@ -104,6 +104,21 @@ for (const [index, slug] of current.entries()) {
   assert.deepEqual(storyLinks(footer), [pathFor(current[(index + 1) % current.length])],
     `${slug} must lead to the next story, wrapping after the last`);
   checkIllustration(story, slug);
+  const card = `https://dbtlr.com/share/${slug}.png`;
+  for (const key of ['og:image', 'twitter:image']) {
+    assert.ok(story.includes(`"${key}" content="${card}"`), `${slug} needs an absolute ${key}`);
+  }
+  assert.match(story, /name="twitter:card" content="summary_large_image"/);
+  assert.ok(story.includes(`property="og:url" content="https://dbtlr.com${pathFor(slug)}"`));
+  const png = await readFile(new URL(`share/${slug}.png`, root));
+  assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], card);
+  const scene = `/scenes/${slug}.svg`;
+  assert.ok(story.includes(`src="${scene}"`), `Missing scene for ${slug}`);
+  assert.match(await read(scene.slice(1)), /<svg\b/);
+  const related = storyLinks(story.match(/<article\b.*?<\/article>/s)[0]);
+  assert.ok(related.some(href => href !== pathFor(slug)), `No related story for ${slug}`);
+  for (const href of related) assert.ok(current.some(id => pathFor(id) === href), href);
   assert.match(await read(`illustrations/${slug}.svg`), /<svg\b[^>]*viewBox="0 0 160 160"/);
   await checkIconMasters(slug);
   assert.ok(!/\bv\d+\.\d+/.test(story), `${slug} must not publish a fixed version badge`);
@@ -116,18 +131,18 @@ for (const [index, slug] of current.entries()) {
 }
 assert.match(await read('projects/mimir/index.html'), /progressive disclosure/i);
 const steps = {
-  heimdall: ['Machines', 'Agent spend'],
+  heimdall: ['History', 'Machines', 'Agent spend'],
   handspike: ['Plan', 'Apply', 'Verify'],
-  odin: ['Deploy', 'Investigate', 'Plan'],
-  mimir: ['Project', 'Task', 'Evidence'],
-  loomcli: ['Table', 'Help', 'Mimir', 'Pipe'],
+  odin: ['Two projects', 'On my phone', 'Planned'],
+  mimir: ['Project', 'Task', 'Evidence', 'Decision'],
+  loomcli: ['Table', 'Records', 'Help', 'Mimir', 'Pipe'],
   hugi: ['Hosted jobs', 'Local run'],
   muninn: ['Gallery', 'Home', 'Story', 'Shelf'],
-  norn: ['All notes', 'Articles'],
-  skald: ['Staged diff', 'Suggestions', 'With context'],
+  norn: ['Count', 'Find', 'Preview'],
+  skald: ['Staged diff', 'Suggestions', 'With context', 'Pull request'],
 };
 
-const imageCounts = { heimdall: 2, mimir: 1, muninn: 4 };
+const imageCounts = { heimdall: 2, mimir: 2, muninn: 4 };
 for (const [slug, labels] of Object.entries(steps)) {
   const story = await read(`projects/${slug}/index.html`);
   const controls = [...story.matchAll(/<button\b[^>]*\bdata-step\b[^>]*>([^<]+)<\/button>/g)];
@@ -149,7 +164,7 @@ for (const [slug, labels] of Object.entries(steps)) {
 
 const loom = await read('projects/loomcli/index.html');
 assert.match(loom, /mimir overview -s AUR \| jq/);
-assert.match(loom, /textstat --help/);
+assert.match(loom.replace(/<[^>]+>/g, ''), /textstat --help/);
 assert.match(loom, /<span[^>]*class="[^"]*highlight[^"]*"[^>]*>total<\/span>/, 'Loom highlights its total');
 assert.match(loom, /<span[^>]*class="[^"]*italic[^"]*"[^>]*>\[options\]<\/span>/);
 assert.match(loom, /AUR-11\s+AUR-28/, 'The pipe returns only the ready IDs');
@@ -162,4 +177,12 @@ assert.equal((hugi.match(/<tr\b/g) ?? []).length, 11, 'Five attempts with two jo
 assert.equal((hugi.match(/<td[^>]*>Canceled<\/td>/g) ?? []).length, 3);
 assert.match(hugi, /1522/, 'The longest wait must include all 25 minutes and 22 seconds');
 
-console.log('Verified About, Writing, 404 links, project navigation, search, previews, Hugi timings and legacy links.');
+const norn = await read('projects/norn/index.html');
+const modgud = await read('projects/modgud/index.html');
+for (const story of [norn, modgud]) assert.match(story, /Claude app on my phone/);
+assert.ok(storyLinks(norn).includes(pathFor('modgud')));
+assert.ok(storyLinks(modgud).includes(pathFor('norn')));
+assert.match(norn, /articles\/night-trains\.md/);
+assert.match(norn, /Nothing written/);
+
+console.log('Verified About, Writing, 404 links, project navigation, scenes, sharing images, search, previews, Hugi timings and legacy links.');

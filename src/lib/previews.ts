@@ -15,8 +15,17 @@ export interface Preview {
 
 export const previews: Record<string, Preview | undefined> = {
   heimdall: {
-    label: 'Dashboard view',
+    label: 'Why was the build slow?',
     steps: [
+      {
+        label: 'History',
+        rows: [
+          ['10:02 · Build starts', 'Build-01 is using 18% of its CPU.'],
+          ['10:04 · CPU reaches 97%', 'The compiler holds 8 GB of memory. Two Aurora sessions are running.'],
+          ['10:12 · Build finishes', 'CPU usage drops to 12%.'],
+        ],
+        note: 'The overlap tells me which sessions to investigate. It doesn’t prove what slowed the build.',
+      },
       {
         label: 'Machines',
         image: 'heimdall-machines', width: 1040, height: 400,
@@ -32,40 +41,40 @@ export const previews: Record<string, Preview | undefined> = {
     ],
   },
   handspike: {
-    label: 'Plan and apply a change',
+    label: 'Which laptop needs an update?',
     steps: [recordings.plan, recordings.apply, recordings.verify],
   },
   odin: {
-    label: 'Requests for Odin',
+    label: 'What would unblock both projects?',
     steps: [
       {
-        label: 'Deploy',
+        label: 'Two projects',
         rows: [
-          ['Coding agent', 'The new build is ready. Can you deploy it?'],
-          ['Odin', 'The test runner is down. I’ll check the alert before I ask for approval.'],
+          ['Me · On my laptop', 'Read both reports and the build log. What should I fix first?'],
+          ['Odin', 'Start with the Mac runner. Both projects are waiting for build-01.'],
         ],
-        note: 'A deployment request meets a live signal from Heimdall.',
+        note: 'I attached the three files to the same thread.',
       },
       {
-        label: 'Investigate',
+        label: 'On my phone',
         rows: [
-          ['Coding agent', 'Can you profile the production database? This query got slower.'],
-          ['Odin', 'Which query and time window? I’ll ask for approval before I run the profile.'],
+          ['Me · In the same thread', 'Did either project actually run its tests?'],
+          ['Odin', 'No. Both jobs timed out waiting for build-01 to pick them up.'],
         ],
-        note: 'Odin would gather context and bring the decision to me.',
+        note: 'The files are still in the conversation when I come back on my phone.',
       },
       {
-        label: 'Plan',
+        label: 'Planned',
         rows: [
-          ['Drew', 'What should we tackle next across my Mimir boards?'],
-          ['Odin', 'Two releases are waiting on the same test runner. I’d start there.'],
+          ['Heimdall alert', 'The runner on build-01 is down.'],
+          ['Odin · Planned response', 'This blocks two releases. Should I ask the fleet agent to restart the runner?'],
         ],
-        note: 'One dependency can change the order of work across projects.',
+        note: 'I want Odin to spot this automatically and bring me the decision.',
       },
     ],
   },
   mimir: {
-    label: 'Explore the sample project',
+    label: 'How do I reproduce the crash?',
     wide: true,
     steps: [
       {
@@ -76,15 +85,20 @@ export const previews: Record<string, Preview | undefined> = {
       },
       recordings.task,
       recordings.evidence,
+      {
+        label: 'Decision',
+        image: 'mimir-decision', width: 716, height: 840,
+        alt: 'Needs you shows one Aurora decision across two tasks. The crash fix is in progress.',
+        note: 'One decision on my phone covers both the fix and its tests.',
+      },
     ],
   },
   loomcli: {
-    label: 'Loom in the terminal',
-    initial: 1,
-    steps: [recordings.table, recordings.help, recordings.overview, recordings.pipe],
+    label: 'Who’s reading the output?',
+    steps: [recordings.table, recordings.records, recordings.help, recordings.overview, recordings.pipe],
   },
   hugi: {
-    label: 'Compare CI runs',
+    label: 'How long did I spend waiting?',
     steps: [
       {
         label: 'Hosted jobs',
@@ -104,7 +118,7 @@ export const previews: Record<string, Preview | undefined> = {
     ],
   },
   muninn: {
-    label: 'Design collection',
+    label: 'Can I still open the first sketch?',
     wide: true,
     steps: [
       {
@@ -129,17 +143,17 @@ export const previews: Record<string, Preview | undefined> = {
         label: 'Shelf',
         image: 'muninn-shelf', width: 1960, height: 1674,
         alt: 'The first illustrated tool shelf with Mimir, Hugi and Loom.',
-        note: 'The original three illustrations grew into a shelf of nine tools.',
+        note: 'The original three illustrations grew into a shelf of ten tools.',
       },
     ],
   },
   norn: {
-    label: 'Count documents',
+    label: 'How many drafts do I have?',
     initial: 1,
-    steps: [recordings.all, recordings.articles],
+    steps: [recordings.articles, recordings.missing, recordings.repair],
   },
   skald: {
-    label: 'Preview a commit',
-    steps: [recordings.git, recordings.sk, recordings.why],
+    label: 'Why did I change the test?',
+    steps: [recordings.git, recordings.sk, recordings.why, recordings.pr],
   },
 };

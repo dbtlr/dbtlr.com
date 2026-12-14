@@ -10,7 +10,7 @@ interface Props {
 const { id, image, alt, width, height, crop } = Astro.props;
 const src = `/previews/${image}.webp`;
 ---
-<div data-image class:list={{ crop, draft: image.startsWith("muninn-") }}>
+<div data-image class:list={{ crop, portrait: height > width, draft: image.startsWith("muninn-") }}>
   <div class="zoom-controls" hidden>
     <span id={`${id}-hint`}></span>
     <button type="button" aria-expanded="false" aria-controls={id} data-zoom
@@ -70,6 +70,7 @@ const src = `/previews/${image}.webp`;
     white-space: nowrap;
     cursor: pointer;
   }
+  .portrait { max-width: 358px; }
   .viewport { position: relative; border: 1px solid #726080; border-radius: 9px; overflow: hidden; }
   .viewport:focus-visible { outline: 3px solid #ffb593; outline-offset: 3px; }
   img { width: 100%; max-width: none; cursor: zoom-in; }

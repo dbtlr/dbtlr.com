@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1">
+  <stop stop-color="#251d32"/>
+  <stop offset=".55" stop-color="#362b59"/>
+  <stop offset=".83" stop-color="#484784"/>
+  <stop offset="1" stop-color="#251d32"/>
+ </linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h680v310H0z"/>
+<path stroke="#ffedca" opacity=".72" stroke-width="1.7" d="M495 46h.1M545 92h.1M622 19h.1M657 109h.1M558 124h.1M542 152h.1M412 126h.1M408 126h.1M584 131h.1M581 69h.1M425 120h.1M640 179h.1M483 82h.1M469 38h.1M555 136h.1M543 34h.1M593 125h.1M580 25h.1M411 85h.1M517 25h.1M632 101h.1M525 82h.1M489 27h.1M487 135h.1M507 136h.1M410 67h.1M658 41h.1M546 25h.1M467 182h.1M468 67h.1M499 24h.1M613 165h.1M487 71h.1M488 73h.1M649 187h.1M483 144h.1M618 69h.1M572 108h.1M614 52h.1M663 187h.1"/>
+<path transform="translate(398 92) scale(0.68)" fill="#fff1bd" d="M0-11 Q1-1 9 0 Q1 1 0 11 Q-1 1-9 0 Q-1-1 0-11Z"/>
+<path transform="translate(604 47) scale(0.85)" fill="#79f4d4" d="M0-11 Q1-1 9 0 Q1 1 0 11 Q-1 1-9 0 Q-1-1 0-11Z"/>
+<path transform="translate(646 118) scale(0.55)" fill="#fff1bd" d="M0-11 Q1-1 9 0 Q1 1 0 11 Q-1 1-9 0 Q-1-1 0-11Z"/>
+<path fill="#251d32" d="M0 218Q126 194 310 240T680 194V310H0Z"/>
+<g fill="none" stroke-width="6">
+<path d="M-5 221C160 137 265 325 409 211S503 94 680 94" stroke="#8da6ff"/>
+<path d="M-5 246C208 174 326 336 449 223S544 198 690 170" stroke="#ffbd46"/>
+<path d="M-5 274C154 212 247 296 410 258S520 247 690 261" stroke="#5ee0c7"/>
+</g>
+<g stroke="#251d32" stroke-width="4">
+<path fill="#8da6ff" d="M440 70h72q14 0 14 14v32q0 14-14 14h-41l-27 19 4-19h-8q-14 0-14-14V84q0-14 14-14Z"/>
+<path fill="#fff1cd" d="M547 125h62q15 0 15 15v41q0 15-15 15h-3l5 18-26-18h-38q-15 0-15-15v-41q0-15 15-15Z"/>
+<path stroke-width="6" d="M449 92h51m-51 15h29M551 165h10l7-18 12 29 8-15h16" fill="none"/>
+<rect x="425" y="174" width="65" height="111" rx="12" fill="#79f4d4" transform="rotate(-10 457 229)"/>
+</g>
+<g transform="rotate(-10 457 229)">
+<rect x="432" y="183" width="51" height="89" rx="6" fill="#251d32"/>
+<path fill="#79f4d4" d="M448 181h20v7h-20z"/>
+<circle fill="#ffb04b" cx="458" cy="225" r="18"/>
+<path fill="#251d32" d="M454 214h8l-2 14h-4z"/>
+<circle fill="#251d32" cx="458" cy="233" r="2.6"/>
+</g>
+</svg>

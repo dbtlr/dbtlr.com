@@ -3,20 +3,22 @@ name: Skald
 icon: /illustrations/skald.svg
 blurb: "Draft commits and pull requests from Git without leaving the terminal."
 description: |
-  Sometimes I’m just working in a terminal. I’ve staged the change, I’m ready to commit, and I want a first draft without starting a chat with an agent.
+  I’ve staged a change. I want a first draft of the commit message without leaving my terminal.
 
-  Skald reads the staged diff and suggests commit messages I can flip through. For a pull request it uses the changes across the branch and the commit history to draft a title and description.
+  Skald reads the staged diff and gives me a few messages to choose from. Here it spots that the tests moved into a virtual machine. I add one detail it couldn’t get from the code.
 short: Git workflow
 lang: Rust
 status: active
 order: 9
-tagline: "Start with the diff"
+tagline: "What the diff leaves out"
 links:
   github: https://github.com/dbtlr/skald
 facts: []
-demo: "Recorded Git and Skald output with sample replies from a test provider"
+demo: "Recorded Git and Skald output with sample replies and an illustrative pull request"
 ---
 
-## The part Git can’t tell you
+## From a commit to a pull request
 
-A diff can show that a test moved into a virtual machine. It can’t tell you that the test missed filesystem events under load. I can add that context to the request and preview the result before I publish anything.
+The reason for the move came from [Hugi’s experiment](/projects/hugi/). A test missed filesystem events under load. That one sentence changes what the next person learns from the commit.
+
+For a pull request, Skald reads the branch diff and commit history together. I can preview the title and description before I publish anything.

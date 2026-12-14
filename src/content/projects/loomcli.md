@@ -1,22 +1,24 @@
 ---
 name: Loom
 icon: /illustrations/loomcli.svg
-blurb: "Build consistent, agent-first CLIs with shared defaults and MCP support."
+blurb: "Build a CLI that people can read, scripts can filter and agents can call as an MCP tool."
 description: |
-  Every new command-line app needed help screens, tables, errors and a way for agents to use it. I wanted the tools to look and behave consistently. I was writing that code over and over.
+  I kept writing the same help screens, tables and error messages for every command-line app. I built Loom so I could define a command once and choose how people and agents use it.
 
-  Loom is my framework for building agent-first CLIs. It gives people a consistent visual language in the terminal. I set the defaults for pipes once, so agents can chain commands without extra calls to figure out the output format.
+  Take Mimir’s project overview. At my terminal I get a summary. In a pipe I get JSON, so an agent can pull out just the task IDs without looking up a format flag.
 short: Agent-first CLIs
 lang: TypeScript and Rust
 status: active
 order: 5
-tagline: "I kept building the same toolkit"
+tagline: "One command, two views"
 links:
   github: https://github.com/dbtlr/loomcli
 facts: []
-demo: "Recorded with Loom’s textstat example and Mimir’s Aurora demo"
+demo: "Loom’s light and dark terminal examples and recorded output from Mimir’s Aurora demo"
 ---
 
-## MCP from the same definition
+## One rule in three places
 
-Mimir’s overview prints a readable summary in my terminal and defaults to JSON in a pipe. An agent can ask for just the task IDs in one call. When I opt that command into Loom’s MCP plugin, the plugin generates the tool and its inputs from the same definition.
+In Loom’s jsonkit example, the indent option accepts integers from 0 to 8. If I change that range in the command definition, the CLI enforces it, the manifest describes it and the MCP tool advertises it to agents.
+
+[See the project behind the overview in Mimir](/projects/mimir/).

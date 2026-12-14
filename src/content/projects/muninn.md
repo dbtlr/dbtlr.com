@@ -19,4 +19,4 @@ demo: "Original site drafts and a local preview of their Muninn gallery"
 
 ## This site is an example
 
-The first three homepage sketches and the connected prototype live in the same collection. I can open the original ideas beside the later design and see what carried through.
+The first three homepage sketches and the connected prototype live in the same collection. I can open the first sketch beside [the Hugi story you see today](/projects/hugi/). Every revision gets a new link, so the first sketch stays where we left it.

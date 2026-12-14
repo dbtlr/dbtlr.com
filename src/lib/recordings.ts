@@ -5,22 +5,33 @@ export interface Recording {
   output: (string | [style: string, text: string])[];
   note: string;
   aligned?: boolean;
+  light?: boolean;
 }
 
 export const recordings = {
   table: {
     label: "Table",
-    command: "textstat -m words -t *.md",
+    command: "textstat -tm words *.md",
     output: [
-      ["dim", "COUNT"],
-      "  ",
-      ["dim", "SOURCE"],
-      "\n    4  notes.md\n    9  plan.md\n   ",
-      ["highlight", "13"],
-      "  ",
-      ["highlight", "total"],
+      ["dim", "COUNT  SOURCE"],
+      "\n  543  README.md\n 8655  build.md\n 1971  changelog.md\n  920  docs.md\n 4211  init.md\n 4466  install.md\n  834  skills.md\n",
+      ["highlight", "21600"], "  ", ["highlight", "total"],
     ],
-    note: "Two Markdown files, thirteen words. Loom highlights the total and dims the column headings.",
+    note: "Loom’s dark theme draws my eye to the total across seven files.",
+  },
+  records: {
+    label: "Records",
+    command: "jsonkit -f app.json",
+    light: true,
+    output: [
+      ["dim", "ℹ"], "  object with 2 keys\n\n",
+      ["dim", "key   "], ["highlight", "name"], "\n",
+      ["dim", "kind  "], "string\n\n",
+      ["dim", "key   "], ["highlight", "plugins"], "\n",
+      ["dim", "kind  "], "array with 2 items\n\n",
+      ["dim", "2 records"],
+    ],
+    note: "In a light terminal, the same theme highlights each key and dims the labels.",
   },
   help: {
     label: "Help",
@@ -114,21 +125,27 @@ export const recordings = {
     ],
     note: "The saved record confirms that the test agent reported the operation complete.",
   },
-  all: {
-    label: "All notes",
-    command: "norn count --vault notes --by status",
-    output: [
-      "Value        Documents\n(absent)     4\n\"draft\"      9\n\"published\"  12",
-    ],
-    note: "The vault contains articles and other kinds of notes.",
-  },
   articles: {
-    label: "Articles",
-    command: "norn count --vault notes --by status --eq type:article",
+    label: "Count",
+    command: "norn count --eq type:article --by status",
     output: [
-      "Value        Documents\n(absent)     1\n\"draft\"      6\n\"published\"  12",
+      'status       Documents\n(absent)     1\n"draft"      6\n"published"  12',
     ],
-    note: "Six articles are drafts. One more has no status to count.",
+    note: "Six drafts, twelve published articles and one article with no status.",
+  },
+  missing: {
+    label: "Find",
+    command: "norn find --eq type:article --missing status",
+    output: ["Path\narticles/night-trains.md"],
+    note: "The missing status belongs to Night trains.",
+  },
+  repair: {
+    label: "Preview",
+    command: "norn repair --rule articles --threshold declared --dry-run",
+    output: [
+      'Preview for notes. Nothing written.\n"repair-1"  "articles/night-trains.md"  Set "status" to "draft"',
+    ],
+    note: "My articles rule supplies the default. This preview shows the first proposed edit.",
   },
   git: {
     label: "Staged diff",
@@ -171,5 +188,13 @@ export const recordings = {
       "\nRun tests in a VM to avoid missed file events under load",
     ],
     note: "Adding a reason makes the commit useful to someone reading it later.",
+  },
+  pr: {
+    label: "Pull request",
+    command: "sk pr --dry-run -n 1",
+    output: [
+      "Title: Run macOS tests in a fresh VM\n\nHost tests missed file events under load. Give each job its own VM so the test starts in a clean environment.",
+    ],
+    note: "An example title and description from the branch after I commit. The preview leaves the pull request unpublished.",
   },
 } satisfies Record<string, Recording>;

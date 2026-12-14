@@ -1,22 +1,26 @@
 ---
 name: Mimir
 icon: /illustrations/mimir.svg
-blurb: "Plan with agents and keep the reasoning behind each decision."
+blurb: "Pick up a task in another agent and keep the evidence and decisions behind the fix."
 description: |
-  Say an agent picks up a bug that someone else opened last week. How does it recover the reasoning behind a fix without reading a week of chat?
+  Claude Code reproduced a crash in Aurora, a fictional iOS app. I open a fresh Codex session to fix it. What does Codex need from the old conversation?
 
-  I use Mimir to plan ahead with agents. We break the work into phases and tasks. As we go, agents record the options we considered, what we chose and why, then link those decisions to the work.
+  Mimir is the project board I share with my agents. A note on the task gives Codex the test case. The crash happens with less than 200 MB free. The task says to fall back to an in-memory cache.
 short: Project memory
 lang: TypeScript
 status: active
 order: 4
-tagline: "Why did we decide that?"
+tagline: "A bug changes hands"
 links:
   github: https://github.com/dbtlr/mimir
 facts: []
 demo: "Mimir’s demo console and recorded output for a fictional project"
 ---
 
-## A little context at a time
+## When should the app try the disk again?
 
-That history becomes the project’s memory. A new agent starts with a short overview, follows a task to the relevant decision and opens the evidence if it needs more. That’s progressive disclosure. The rest of the project stays out of its context window.
+Suppose Codex proposes waiting until the next launch. That’s simple, but someone who frees up space would have to restart the app. Codex can link that decision to both the fix and its tests.
+
+I can review it on my phone. If I overturn the decision and explain when to retry, Mimir adds my answer to both tasks. The next agent can open a task, then read the evidence if it needs more. That’s progressive disclosure.
+
+[Mimir’s command line uses Loom](/projects/loomcli/) to give people and agents different views of the same work.
