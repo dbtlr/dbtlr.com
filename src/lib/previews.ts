@@ -27,7 +27,7 @@ export const previews: Record<string, Preview | undefined> = {
         label: 'Fleet check',
         rows: [
           ['I ask my fleet agent', 'Which machines need attention?'],
-          ['My agent checks Heimdall', 'There’s a low disk warning on build-01. No active alerts on studio.'],
+          ['My agent checks Heimdall', 'There’s a low disk alert on build-01. No active alerts on studio.'],
         ],
         note: 'The agent can check both machines before logging in to either one.',
       },
