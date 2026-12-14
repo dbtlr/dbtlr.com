@@ -41,7 +41,7 @@ const projects = defineCollection({
         mono: z.boolean().optional(),
       })
     ),
-    demo: z.string(),
+    demo: z.string().default(''),
   }),
 });
 
