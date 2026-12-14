@@ -135,7 +135,7 @@ const steps = {
   handspike: ['Plan', 'Apply', 'Verify'],
   odin: ['Two projects', 'On my phone', 'Planned'],
   mimir: ['Project', 'Task', 'Evidence', 'Decision'],
-  loomcli: ['Table', 'Records', 'Help', 'Mimir', 'Pipe'],
+  loomcli: ['Table', 'Record', 'Pipe'],
   hugi: ['Hosted jobs', 'Local run'],
   muninn: ['Gallery', 'Home', 'Story', 'Shelf'],
   norn: ['Count', 'Find', 'Preview'],
@@ -163,12 +163,15 @@ for (const [slug, labels] of Object.entries(steps)) {
 }
 
 const loom = await read('projects/loomcli/index.html');
-assert.match(loom, /mimir overview -s AUR \| jq/);
-assert.match(loom.replace(/<[^>]+>/g, ''), /textstat --help/);
-assert.match(loom, /<span[^>]*class="[^"]*highlight[^"]*"[^>]*>total<\/span>/, 'Loom highlights its total');
-assert.match(loom, /<span[^>]*class="[^"]*italic[^"]*"[^>]*>\[options\]<\/span>/);
-assert.match(loom, /AUR-11\s+AUR-28/, 'The pipe returns only the ready IDs');
-assert.match(loom, /▶ in_progress/, 'The terminal displays the real status glyph');
+assert.doesNotMatch(loom, /jsonkit|textstat/, 'Loom tells its story without the old app demos');
+assert.match(loom, /<input\b[^>]*type="checkbox"[^>]*checked/, 'Color starts enabled without JavaScript');
+const loomText = loom.replace(/<[^>]+>/g, '').replaceAll('&#39;', "'");
+assert.match(loomText, /✓\s+698 documents pass\s+⚠\s+71 warnings\s+✗\s+11 errors/);
+assert.match(loomText, /AUR-25\s+▶ in_progress[\s\S]+mimir get AUR-25[\s\S]+jq -r '\.title'\s+Fix crash on cold start/);
+assert.match(loom, /<blockquote\b[^>]*>.*Use Loom to create.*<\/blockquote>/s);
+for (const flags of ['--col deps,tags', '--col deps --col tags']) {
+  assert.ok(loom.includes(`<code>${flags}</code>`), `Missing copyable option example: ${flags}`);
+}
 assert.match(await read('projects/heimdall/index.html'), /model list prices/);
 
 const hugi = await read('projects/hugi/index.html');

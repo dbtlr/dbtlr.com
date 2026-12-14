@@ -93,10 +93,6 @@ export const previews: Record<string, Preview | undefined> = {
       },
     ],
   },
-  loomcli: {
-    label: 'Who’s reading the output?',
-    steps: [recordings.table, recordings.records, recordings.help, recordings.overview, recordings.pipe],
-  },
   hugi: {
     label: 'How long did I spend waiting?',
     steps: [

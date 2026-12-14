@@ -4,79 +4,9 @@ export interface Recording {
   command: string;
   output: (string | [style: string, text: string])[];
   note: string;
-  aligned?: boolean;
-  light?: boolean;
 }
 
 export const recordings = {
-  table: {
-    label: "Table",
-    command: "textstat -tm words *.md",
-    output: [
-      ["dim", "COUNT  SOURCE"],
-      "\n  543  README.md\n 8655  build.md\n 1971  changelog.md\n  920  docs.md\n 4211  init.md\n 4466  install.md\n  834  skills.md\n",
-      ["highlight", "21600"], "  ", ["highlight", "total"],
-    ],
-    note: "Loom’s dark theme draws my eye to the total across seven files.",
-  },
-  records: {
-    label: "Records",
-    command: "jsonkit -f app.json",
-    light: true,
-    output: [
-      ["dim", "ℹ"], "  object with 2 keys\n\n",
-      ["dim", "key   "], ["highlight", "name"], "\n",
-      ["dim", "kind  "], "string\n\n",
-      ["dim", "key   "], ["highlight", "plugins"], "\n",
-      ["dim", "kind  "], "array with 2 items\n\n",
-      ["dim", "2 records"],
-    ],
-    note: "In a light terminal, the same theme highlights each key and dims the labels.",
-  },
-  help: {
-    label: "Help",
-    command: "textstat --help",
-    output: [
-      ["highlight bold", "textstat"],
-      " ",
-      ["dim", "·"],
-      " Count bytes, words,\n           or lines across text\n           sources.\n\n  Textstat counts files and\n  piped text in order. Use - to\n  place stdin among the files.\n\n",
-      ["dim", "USAGE"],
-      "\n  ",
-      ["highlight", "textstat"],
-      " ",
-      ["dim italic", "[files...]"],
-      " ",
-      ["dim italic", "[options]"],
-      "\n  ",
-      ["highlight", "textstat"],
-      " ",
-      ["dim italic", "<command>"],
-      " ",
-      ["dim italic", "[options]"],
-    ],
-    note: "The opening of textstat’s help page, rendered with Loom’s built-in theme.",
-    aligned: true,
-  },
-  overview: {
-    label: "Mimir",
-    command: "mimir overview -s AUR",
-    output: [
-      ["bold", "AUR"],
-      " · ",
-      ["ansi6", "▶ in_progress"],
-      " · in_progress:2, ready:1\n\ndirection\n  Finish onboarding and delivery-receipt review before widening the release. Offline work follows once the welcome flow is stable.",
-    ],
-    note: "Mimir uses Loom, too. Its project overview opens with the current status and direction.",
-  },
-  pipe: {
-    label: "Pipe",
-    command: "mimir overview -s AUR | jq -r '.next.tasks[].id'",
-    output: [
-      "AUR-11\nAUR-28",
-    ],
-    note: "Send that overview through a pipe and Mimir defaults to JSON. Here jq returns just the ready task IDs.",
-  },
   task: {
     label: "Task",
     command: "mimir get AUR-25",

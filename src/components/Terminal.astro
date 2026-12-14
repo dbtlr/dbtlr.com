@@ -1,16 +1,15 @@
 ---
-import '@fontsource/jetbrains-mono/latin-400-italic.css';
 import '@fontsource/jetbrains-mono/latin-700.css';
 import type { Recording } from '../lib/recordings';
 
-interface Props { recording: Recording }
-const { command, output, aligned, light } = Astro.props.recording;
+interface Props { recording: Pick<Recording, "output"> & { command?: string } }
+const { command, output } = Astro.props.recording;
 // Keep short options and values together without changing the copied command.
-const parts = command.split(/( --[\w-]+(?: [\w:]+)?)/g);
+const parts = command?.split(/( --[\w-]+(?: [\w:]+)?)/g);
 ---
-<div class:list={["terminal", { light }]}>
-  <pre><code><span class="prompt" aria-hidden="true">$ </span>{parts.map((part) => part.startsWith(' --') ? <Fragment> <span class="option">{part.slice(1)}</span></Fragment> : part)}</code></pre>
-  <pre class:list={['result', { aligned }]} tabindex={aligned ? 0 : undefined}>{output.map((run) => typeof run === 'string' ? run : <span class={run[0]}>{run[1]}</span>)}</pre>
+<div class="terminal">
+  {parts && <pre><code><span class="prompt" aria-hidden="true">$ </span>{parts.map((part) => part.startsWith(' --') ? <Fragment> <span class="option">{part.slice(1)}</span></Fragment> : part)}</code></pre>}
+  <pre class="result">{output.map((run) => typeof run === 'string' ? run : <span class={run[0]}>{run[1]}</span>)}</pre>
 </div>
 
 <style>
@@ -26,17 +25,12 @@ const parts = command.split(/( --[\w-]+(?: [\w:]+)?)/g);
   }
   pre, code { font: inherit; white-space: break-spaces; overflow-wrap: anywhere; }
   .option { display: inline-block; max-width: 100%; }
+  .muted { color: #aaa5b4; }
+  .ansi3 { color: #e3bf55; }
+  .ansi4 { color: #89b9e6; }
   .prompt { color: #aaa5b4; user-select: none; }
-  .result { margin-top: 1em; }
-  .aligned { white-space: pre; overflow-x: auto; }
-  .aligned:focus-visible { outline: 2px solid #ffb593; outline-offset: 3px; }
-  .dim { color: #8b93a3; }
-  .highlight { color: #c97b36; }
-  .light { background: #fbfaf7; color: #262321; }
-  .light .dim, .light .prompt { color: #526174; }
-  .light .highlight { color: #994d0d; }
+  pre + .result { margin-top: 1em; }
   .bold { font-weight: 700; }
-  .italic { font-style: italic; }
   .inverse { color: #101116; background: #e1e3e9; }
   .ansi1 { color: #ff7774; }
   .ansi2 { color: #85cf88; }

@@ -1,0 +1,97 @@
+---
+import ProjectPreview from './ProjectPreview.astro';
+import Terminal from './Terminal.astro';
+import type { Preview } from '../lib/previews';
+
+// Keep the example next to its explanation in the rendered Markdown.
+const sections = (await Astro.slots.render('default')).split('<!-- mimir-preview -->');
+if (sections.length !== 2) throw new Error('Place one <!-- mimir-preview --> marker in the Loom story.');
+
+const views: Preview = {
+  label: 'Mimir output',
+  steps: [
+    {
+      label: 'Table',
+      command: 'mimir list',
+      output: [
+        '3 tasks\n\n',
+        ['bold', 'AUR-25'], '  ', ['ansi6', '▶ in_progress'], '  AUR-24\n',
+        ['bold', 'AUR-26'], '  ', ['ansi1', '■ blocked'], '      AUR-24\n',
+        ['bold', 'AUR-27'], '  ', ['ansi2', '● ready'], '        AUR-24',
+      ],
+      note: 'In Mimir I want to scan the queue. One row per task lets me spot the blocked one without opening it.',
+    },
+    {
+      label: 'Record',
+      command: 'mimir get AUR-25',
+      output: [
+        ['bold', 'AUR-25'],
+        '\n  type         task\n  status       ', ['ansi6', '▶ in_progress'],
+        '\n  title        Fix crash on cold start\n  parent       AUR-24',
+      ],
+      note: 'When I open one task, I’m back to the record layout I used for notes in Norn.',
+    },
+    {
+      label: 'Pipe',
+      command: "mimir get AUR-25 -f json |\n  jq -r '.title'",
+      output: ['Fix crash on cold start'],
+      note: 'An agent can ask for just the title. The JSON carries no terminal colors.',
+    },
+  ],
+};
+---
+
+<figure class="guide" aria-labelledby="color-question">
+  <div class="question">
+    <span id="color-question">What if I turn color off?</span>
+    <label><input type="checkbox" role="switch" checked />Color</label>
+  </div>
+  <Terminal recording={{ output: [
+    ['muted', '780 documents · 12 rules\n\n'],
+    ['ansi2', '  ✓  698 documents pass\n'],
+    ['ansi3', '  ⚠   71 warnings\n'],
+    ['ansi1', '  ✗   11 errors\n\n'],
+    ['muted', '  errors by code\n    missing-required-field ··· '], ['ansi4', '8'],
+    ['muted', '\n    document-misrouted ······· '], ['ansi4', '3'],
+  ] }} />
+  <p>I wanted to spot the errors at a glance. Turn off the color and the symbols and words still tell me which checks failed.</p>
+  <figcaption>Adapted from Norn’s original CLI style guide.</figcaption>
+</figure>
+
+<Fragment set:html={sections[0]} />
+<div class="views">
+  <ProjectPreview id="loomcli" preview={views} source="Abbreviated Mimir output for Aurora, a fictional project." />
+</div>
+<Fragment set:html={sections[1]} />
+
+<style>
+  .guide, .views { margin-block: 25px 35px; }
+  .guide p { margin: 10px 0 6px; font-size: .94em; }
+  figcaption { font-size: .83em; color: #c2b4d2; }
+  .views :global(figcaption), figcaption { text-wrap: balance; }
+  .question { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .question span {
+    font: 500 clamp(19px, 2.6cqw, 22px)/1.2 Fraunces, Georgia, serif;
+    letter-spacing: -.03em;
+  }
+  label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-size: 14px; font-weight: 700; }
+  input {
+    appearance: none;
+    cursor: pointer;
+    width: 38px;
+    height: 22px;
+    border: 1px solid #897e99;
+    border-radius: 22px;
+    background: #342a44;
+  }
+  input::before { content: ''; display: block; margin: 2px; width: 16px; height: 16px; border-radius: 50%; background: #ede5f6; }
+  input:checked { background: #a7ead6; border-color: #a7ead6; }
+  input:checked::before { transform: translateX(16px); background: #251d32; }
+  input:focus-visible { outline: 3px solid #ffab88; outline-offset: 3px; }
+  label:has(:not(:checked)) { color: #cbbddc; }
+  .guide:has(input:not(:checked)) :global(pre span) { color: inherit; }
+  @media (forced-colors: active) {
+    input { appearance: auto; }
+    input::before { display: none; }
+  }
+</style>

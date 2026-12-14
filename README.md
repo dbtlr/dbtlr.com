@@ -70,11 +70,14 @@ The examples in `src/lib/previews.ts` use local screenshots, recorded terminal
 output, short exchanges and Hugi’s timing chart. The preview label is also the
 opening question. Mimir’s decision image comes from the
 [demo console](https://github.com/dbtlr/mimir/blob/8aa30ba/docs/assets/console-handoff.png).
-The Norn and Loom examples follow their apps’ READMEs. The chart and its text table
+The Norn examples follow its README. The chart and its text table
 share one set of measurements. All steps are readable without JavaScript.
 Use `demo` to credit the source or label simulated data. For a simple story
 without a custom preview, `demo` captions the `facts` rows and `mono` marks
-command examples.
+command examples. For a single-column essay, omit the opening preview and
+`demo` and leave `facts` empty. Loom shows Norn’s color example after the
+introduction. Keep one `<!-- mimir-preview -->` marker in its Markdown body
+where the Mimir table, record and pipe examples belong.
 
 Use fictional fixtures for captures. Check images for private details and strip
 metadata before adding them to `public/previews/`. Record commands in an
