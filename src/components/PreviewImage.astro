@@ -6,11 +6,12 @@ interface Props {
   width: number;
   height: number;
   crop?: boolean;
+  paired?: boolean;
 }
-const { id, image, alt, width, height, crop } = Astro.props;
+const { id, image, alt, width, height, crop, paired } = Astro.props;
 const src = `/previews/${image}.webp`;
 ---
-<div data-image class:list={{ crop, portrait: height > width, draft: image.startsWith("muninn-") }}>
+<div data-image class:list={{ crop, paired, portrait: height > width, draft: image.startsWith("muninn-") }}>
   <div class="zoom-controls" hidden>
     <span id={`${id}-hint`}></span>
     <button type="button" aria-expanded="false" aria-controls={id} data-zoom
@@ -78,6 +79,8 @@ const src = `/previews/${image}.webp`;
   .crop:not(.expanded) img { position: absolute; width: 160%; left: -44.3%; top: -125%; }
   .expanded .viewport { overflow: auto; max-height: 645px; }
   .expanded img { width: 145%; cursor: zoom-out; }
+  /* Keep one of two side-by-side cards fully visible on narrow screens. */
+  .expanded.paired img { width: clamp(145%, 670px, 200%); }
   .expanded.draft img { width: max(145%, 760px); }
   .expanded.crop .viewport { max-height: 690px; }
   .expanded.crop img { width: max(1440px, 185%); }

@@ -5,7 +5,7 @@ import { currentProjects } from '../lib/projects';
 const highlights: Record<string, string> = {
   mimir: 'I plan with agents in Mimir. They record what we chose and why, so the next agent can look up just what it needs.',
   loomcli: 'Loom is my framework for agent-first CLIs. The tools look familiar to people, and agents can do more in fewer calls.',
-  heimdall: 'Heimdall shows me how my fleet is doing, from a disk that’s filling up to what my agents are spending on each project.',
+  heimdall: 'Heimdall is the eyes and ears of my fleet. It alerts me when a disk is filling up and shows my agents which machines need attention.',
 };
 const projects = await currentProjects();
 const featured = Object.keys(highlights).map((id) => {
