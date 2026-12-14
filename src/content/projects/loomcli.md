@@ -46,6 +46,8 @@ Loom’s strong types and documentation give the agent a pattern to follow as it
 
 ## What comes with it
 
+<!-- mimir-preview -->
+
 Mimir runs on Loom now. Say an agent wants to see dependencies and tags in `mimir list`. Should it pass `--col deps,tags` or `--col deps --col tags`?
 
 Both work. When it’s that cheap to be forgiving, I’d rather save the agent a tool call.

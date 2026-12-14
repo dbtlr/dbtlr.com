@@ -135,6 +135,7 @@ const steps = {
   handspike: ['Plan', 'Apply', 'Verify'],
   odin: ['Two projects', 'On my phone', 'Planned'],
   mimir: ['Project', 'Task', 'Evidence', 'Decision'],
+  loomcli: ['Table', 'Record', 'Pipe'],
   hugi: ['Hosted jobs', 'Local run'],
   muninn: ['Gallery', 'Home', 'Story', 'Shelf'],
   norn: ['Count', 'Find', 'Preview'],
@@ -162,7 +163,11 @@ for (const [slug, labels] of Object.entries(steps)) {
 }
 
 const loom = await read('projects/loomcli/index.html');
-assert.doesNotMatch(loom, /jsonkit|textstat|data-step\b/, 'Loom tells its story without the old app demos');
+assert.doesNotMatch(loom, /jsonkit|textstat/, 'Loom tells its story without the old app demos');
+assert.match(loom, /<input\b[^>]*type="checkbox"[^>]*checked/, 'Color starts enabled without JavaScript');
+const loomText = loom.replace(/<[^>]+>/g, '').replaceAll('&#39;', "'");
+assert.match(loomText, /✓\s+698 documents pass\s+⚠\s+71 warnings\s+✗\s+11 errors/);
+assert.match(loomText, /AUR-25\s+▶ in_progress[\s\S]+mimir get AUR-25[\s\S]+jq -r '\.title'\s+Fix crash on cold start/);
 assert.match(loom, /<blockquote\b[^>]*>.*Use Loom to create.*<\/blockquote>/s);
 for (const flags of ['--col deps,tags', '--col deps --col tags']) {
   assert.ok(loom.includes(`<code>${flags}</code>`), `Missing copyable option example: ${flags}`);
