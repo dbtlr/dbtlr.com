@@ -26,6 +26,10 @@ const essay = !preview && project.data.facts.length === 0;
 const shareImage = new URL(`/share/${project.id}.png`, Astro.site).href;
 const { Content } = await render(project);
 const { name, icon, blurb, tagline, demo, facts, links } = project.data;
+if (next && !essay && !demo.trim()) {
+  throw new Error(`Add a nonempty demo caption to the ${project.id} story for its figure.`);
+}
+
 // Some illustrations use a shorter question or caption on the sharing image.
 const cardCaptions: Record<string, string> = {
   heimdall: 'Why was the build slow?',
