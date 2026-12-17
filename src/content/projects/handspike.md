@@ -11,6 +11,8 @@ lang: TypeScript
 status: early
 order: 2
 tagline: "One file, three laptops"
+links:
+  github: https://github.com/dbtlr/handspike
 facts: []
 demo: "Handspike CLI with a local test hub and a simulated agent"
 ---

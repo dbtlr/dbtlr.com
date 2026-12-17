@@ -122,12 +122,8 @@ for (const [index, slug] of current.entries()) {
   assert.match(await read(`illustrations/${slug}.svg`), /<svg\b[^>]*viewBox="0 0 160 160"/);
   await checkIconMasters(slug);
   assert.ok(!/\bv\d+\.\d+/.test(story), `${slug} must not publish a fixed version badge`);
-  if (slug === 'handspike') {
-    assert.doesNotMatch(story, /github\.com\/dbtlr\/handspike/i);
-  } else {
-    const repo = slug === 'norn' ? 'norn-next' : slug;
-    assert.ok(story.includes(`href="https://github.com/dbtlr/${repo}"`), slug);
-  }
+  const repo = slug === 'norn' ? 'norn-next' : slug;
+  assert.ok(story.includes(`href="https://github.com/dbtlr/${repo}"`), slug);
 }
 assert.match(await read('projects/mimir/index.html'), /progressive disclosure/i);
 const steps = {
